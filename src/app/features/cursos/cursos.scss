@@ -1,0 +1,37 @@
+@use 'variaveis' as v;
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.selo {
+  display: grid;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid v.$contorno;
+  border-radius: v.$raio-botao;
+  background: v.$areia;
+  box-shadow: v.$sombra-botao;
+  font-size: 13px;
+}
+
+.cor-2,
+.cor-6 {
+  background: v.$menta;
+}
+
+.cor-3 {
+  background: v.$violeta;
+}
+
+.cor-4 {
+  background: v.$rosa;
+}
+
+.cor-5 {
+  background: v.$azul;
+}

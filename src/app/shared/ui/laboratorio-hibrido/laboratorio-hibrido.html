@@ -1,0 +1,21 @@
+<app-moldura-laboratorio
+  nomeLeitura="Placar"
+  [metricas]="metricas()"
+  [resposta]="resultado().resposta"
+  [legenda]="legenda()"
+  [(lendo)]="lendo"
+  [(pausado)]="pausado"
+  [(execucao)]="execucao"
+>
+  @if (lendo()) {
+    <app-placar-fusao leitura [resultado]="resultado()" [fusao]="configuracao().fusao" />
+  } @else {
+    <app-listas-fusao
+      diagrama
+      [cenario]="cenario()"
+      [resultado]="resultado()"
+      [pausado]="pausado()"
+      [execucao]="execucao()"
+    />
+  }
+</app-moldura-laboratorio>

@@ -1,0 +1,116 @@
+@use 'variaveis' as v;
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 348px);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 8px 12px;
+  height: calc(100dvh - v.$altura-topo);
+  min-height: 640px;
+  padding: 11px 13px 12px;
+}
+
+.cabecalho {
+  grid-column: 1 / -1;
+  padding: 0 0 0 9px;
+}
+
+.trilha {
+  display: flex;
+  gap: 8px;
+  color: v.$tinta-media;
+  font-size: 12.5px;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    --tamanho-icone: 12px;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  span {
+    color: v.$suave;
+  }
+}
+
+.linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 11px;
+}
+
+h1 {
+  margin-right: auto;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.selo {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border: 1px solid v.$contorno;
+  border-radius: v.$raio-botao;
+  background: v.$rosa;
+  box-shadow: v.$sombra-botao;
+}
+
+.questao {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  padding: 14px;
+}
+
+.conteudo {
+  display: grid;
+  flex: 1;
+  gap: 10px;
+  align-content: start;
+  overflow-y: auto;
+  min-height: 0;
+  margin: 0 -6px;
+  padding: 0 6px 4px;
+}
+
+h2 {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.navegacao {
+  display: flex;
+  gap: 8px;
+
+  a {
+    flex: 1;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: v.$bp-medio) {
+  main {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    padding: 12px calc(10px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom))
+      calc(10px + env(safe-area-inset-left));
+  }
+
+  h1 {
+    font-size: 21px;
+  }
+
+  .conteudo {
+    overflow: visible;
+  }
+}

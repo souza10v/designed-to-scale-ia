@@ -1,0 +1,19 @@
+<div class="topo">
+  <h2 class="sobretitulo">Nesta lição</h2>
+  <span>Etapa {{ atual() }} de {{ etapas().length }}</span>
+</div>
+<ol>
+  @for (etapa of etapas(); track etapa.rotulo; let indice = $index) {
+    <li [class.vista]="vistas().includes(indice + 1)" [class.atual]="atual() === indice + 1">
+      <button
+        type="button"
+        [attr.aria-label]="'Etapa ' + (indice + 1) + ': ' + etapa.rotulo"
+        [attr.aria-current]="atual() === indice + 1 ? 'step' : null"
+        (click)="escolher.emit(indice + 1)"
+      >
+        <span class="numero">{{ indice + 1 }}</span>
+        <span class="rotulo">{{ etapa.rotulo }}</span>
+      </button>
+    </li>
+  }
+</ol>

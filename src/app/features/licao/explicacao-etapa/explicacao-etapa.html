@@ -1,0 +1,53 @@
+<div class="meta">
+  <span class="sobretitulo">Etapa {{ numero() }} / {{ total() }}</span>
+  <span class="tipo" [class]="etapa().tipo">{{ rotuloTipo() }}</span>
+</div>
+
+<div class="conteudo" tabindex="0" role="region" aria-label="Explicação da etapa">
+  <h2>{{ etapa().titulo }}</h2>
+  @for (paragrafo of etapa().paragrafos; track paragrafo) {
+    <p>{{ paragrafo }}</p>
+  }
+  <div class="destaque" [class]="etapa().tipo">
+    <span class="selo">
+      <app-icone [nome]="etapa().tipo === 'alerta' ? 'alerta' : 'ideia'" />
+    </span>
+    <div>
+      <strong>{{ rotuloDestaque() }}</strong>
+      <p>{{ etapa().destaque }}</p>
+    </div>
+  </div>
+  @if (etapa().experimente; as experimente) {
+    <p><strong>Experimente:</strong> {{ experimente }}</p>
+  }
+  @if (etapa().exemplo; as exemplo) {
+    <app-bloco-codigo [exemplo]="exemplo" />
+  }
+  @if (mudancas().length > 0) {
+    <div class="mudancas">
+      <h3>O que mudou</h3>
+      <ul>
+        @for (mudanca of mudancas(); track mudanca.texto) {
+          <li>
+            <span [class]="mudanca.tipo">{{ sinais[mudanca.tipo] }}</span>
+            {{ mudanca.texto }}
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</div>
+
+<div class="navegacao">
+  <button class="botao" type="button" [disabled]="numero() === 1" (click)="voltar.emit()">
+    <app-icone nome="voltar" />
+    Voltar
+  </button>
+  <button class="botao botao-verde" type="button" (click)="avancar.emit()">
+    {{ proxima() ? 'Próxima: ' + proxima() : 'Fazer o exercício' }}
+    <app-icone nome="avancar" />
+  </button>
+</div>
+<p class="teclas">
+  <kbd>←</kbd> <kbd>→</kbd> etapa · <kbd>R</kbd> repetir · <kbd>Espaço</kbd> pausar
+</p>

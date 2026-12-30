@@ -1,0 +1,32 @@
+<div class="linha pergunta">
+  <ng-container *ngTemplateOutlet="grafico; context: { $implicit: barrasPergunta() }" />
+  <p><strong>Pergunta:</strong> {{ resultado().pergunta.texto }}</p>
+</div>
+
+<ol>
+  @for (linha of linhas(); track linha.trecho.id) {
+    <li
+      class="linha"
+      [class.enviado]="linha.enviado"
+      [class.fora]="!linha.consultado"
+      [class.necessario]="linha.necessario"
+    >
+      <ng-container *ngTemplateOutlet="grafico; context: { $implicit: linha.barras }" />
+      <p>
+        {{ linha.trecho.texto }}
+        <span>{{ linha.trecho.documento }}</span>
+      </p>
+      <strong class="nota">{{ linha.notaFormatada }}</strong>
+    </li>
+  }
+</ol>
+
+<p class="dimensoes">Os 8 números: {{ dimensoes().join(', ') }}.</p>
+
+<ng-template #grafico let-barras>
+  <span class="barras" aria-hidden="true">
+    @for (barra of barras; track barra.dimensao) {
+      <span [class.negativa]="barra.negativa" [style.height.%]="barra.altura"></span>
+    }
+  </span>
+</ng-template>

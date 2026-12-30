@@ -1,0 +1,43 @@
+@use 'variaveis' as v;
+
+:host {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr 1fr auto;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 8px 12px;
+}
+
+.restaurar {
+  min-height: 27px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:disabled {
+    visibility: hidden;
+  }
+}
+
+@media (max-width: v.$bp-medio) {
+  :host {
+    grid-template-columns: 1fr 1fr;
+    padding: 12px;
+  }
+
+  app-seletor-opcoes {
+    grid-column: 1 / 3;
+  }
+
+  .restaurar {
+    min-height: 40px;
+
+    &:disabled {
+      display: none;
+    }
+  }
+}

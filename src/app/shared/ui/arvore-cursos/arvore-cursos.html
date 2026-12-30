@@ -1,0 +1,46 @@
+<div class="raiz">
+  <span class="pasta"></span>
+  <strong>Cursos</strong>
+  <span class="total">{{ totalLicoes() }} lições</span>
+</div>
+
+<div class="arvore">
+  @for (curso of cursos(); track curso.id) {
+    <details [open]="contemAtual(curso)">
+      <summary>
+        <app-icone nome="seta" />
+        <span class="pasta" [class]="'cor-' + curso.numero"></span>
+        <span class="nome">0{{ curso.numero }}. {{ curso.titulo }}</span>
+        <span class="contagem">{{ curso.concluidas }}/{{ curso.licoes.length }}</span>
+      </summary>
+      <ol>
+        @for (licao of curso.licoes; track licao.id) {
+          <li>
+            @if (licao.disponivel) {
+              <a
+                [class.atual]="licao.id === licaoAtual()"
+                [attr.aria-current]="licao.id === licaoAtual() ? 'page' : null"
+                [routerLink]="['/licoes', licao.id]"
+                (click)="navegar.emit()"
+              >
+                <app-icone nome="arquivo" />
+                {{ licao.titulo }}
+              </a>
+            } @else {
+              <span class="indisponivel">
+                <app-icone nome="arquivo" />
+                {{ licao.titulo }}
+                <span class="visualmente-oculto">(em breve)</span>
+              </span>
+            }
+          </li>
+        }
+      </ol>
+    </details>
+  }
+</div>
+
+<div class="cartao progresso">
+  <span class="sobretitulo">Progresso</span>
+  <strong>{{ totalConcluidas() }} / {{ totalLicoes() }}</strong>
+</div>

@@ -1,0 +1,71 @@
+@use 'variaveis' as v;
+
+dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+div {
+  position: relative;
+  min-width: 90px;
+  padding: 5px 11px 6px;
+  border: 1px solid v.$linha-forte;
+  border-radius: 9px;
+  background: v.$claro;
+  box-shadow: 0 1px 0 rgb(80 60 35 / 8%);
+
+  &.ok::before,
+  &.aviso::before,
+  &.erro::before {
+    position: absolute;
+    top: 7px;
+    bottom: 7px;
+    left: -1px;
+    width: 3px;
+    border-radius: 2px;
+    background: v.$ok;
+    content: '';
+  }
+
+  &.aviso::before {
+    background: v.$aviso;
+  }
+
+  &.erro::before {
+    background: v.$erro;
+  }
+}
+
+dt {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: v.$suave;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  --tamanho-icone: 11px;
+}
+
+dd {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.erro dd {
+  color: v.$rosa-texto;
+}
+
+@media (max-width: v.$bp-medio) {
+  dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  dt {
+    font-size: 11px;
+  }
+}

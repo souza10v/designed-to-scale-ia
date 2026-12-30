@@ -1,0 +1,30 @@
+<app-seletor-opcoes
+  rotulo="Como juntar"
+  [opcoes]="fusoes"
+  [valor]="configuracao().fusao"
+  (valorChange)="muda({ fusao: $event })"
+/>
+<app-controle-faixa
+  rotulo="Significado %"
+  [maximo]="100"
+  [passo]="10"
+  [valor]="configuracao().pesoSignificado"
+  (valorChange)="muda({ pesoSignificado: $event })"
+/>
+<app-controle-faixa
+  rotulo="Candidatos"
+  [minimo]="1"
+  [maximo]="6"
+  [valor]="configuracao().candidatos"
+  (valorChange)="muda({ candidatos: $event })"
+/>
+<app-controle-faixa
+  rotulo="Enviados"
+  [minimo]="1"
+  [maximo]="5"
+  [valor]="configuracao().quantidade"
+  (valorChange)="muda({ quantidade: $event })"
+/>
+<button class="restaurar" type="button" [disabled]="!alterada()" (click)="restaurar.emit()">
+  Restaurar
+</button>

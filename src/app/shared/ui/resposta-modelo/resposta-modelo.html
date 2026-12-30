@@ -1,0 +1,7 @@
+<div [class]="resposta().situacao" aria-live="polite">
+  <strong>
+    <app-icone [nome]="resposta().situacao === 'certa' ? 'certo' : 'fechar'" />
+    {{ rotulo() }}
+  </strong>
+  <p>{{ resposta().texto }}</p>
+</div>

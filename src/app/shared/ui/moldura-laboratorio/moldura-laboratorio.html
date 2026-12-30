@@ -1,0 +1,39 @@
+<div class="topo">
+  <app-painel-metricas [metricas]="metricas()" />
+  <div class="ferramentas">
+    <button class="botao" type="button" [attr.aria-pressed]="lendo()" (click)="alternaLeitura()">
+      <app-icone nome="arquivo" />
+      {{ nomeLeitura() }}
+    </button>
+    <button class="botao" type="button" aria-label="Repetir animação" (click)="repete()">
+      <app-icone nome="repetir" />
+      <span class="rotulo">Repetir</span>
+    </button>
+    <button
+      class="botao"
+      type="button"
+      [attr.aria-label]="pausado() ? 'Continuar animação' : 'Pausar animação'"
+      (click)="alternaPausa()"
+    >
+      <app-icone [nome]="pausado() ? 'continuar' : 'pausar'" />
+      <span class="rotulo">{{ pausado() ? 'Seguir' : 'Pausar' }}</span>
+    </button>
+  </div>
+</div>
+
+<div class="cena">
+  @if (lendo()) {
+    <div class="leitura" tabindex="0" role="region" [attr.aria-label]="nomeLeitura()">
+      <ng-content select="[leitura]" />
+    </div>
+  } @else {
+    <ng-content select="[diagrama]" />
+  }
+  <app-resposta-modelo [class.abaixo]="lendo()" [resposta]="resposta()" />
+</div>
+
+<ul class="legenda">
+  @for (item of legenda(); track item.texto) {
+    <li><span [class]="item.cor"></span>{{ item.texto }}</li>
+  }
+</ul>

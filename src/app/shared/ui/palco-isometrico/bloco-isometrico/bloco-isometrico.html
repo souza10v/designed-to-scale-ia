@@ -1,0 +1,13 @@
+<svg:clipPath [attr.id]="idRecorte()">
+  <svg:path [attr.d]="formas().contorno" />
+</svg:clipPath>
+<svg:g [attr.class]="'bloco ' + cor()">
+  <svg:g [attr.clip-path]="recorte()">
+    <svg:path class="esquerda" [attr.d]="formas().esquerda" />
+    <svg:path class="direita" [attr.d]="formas().direita" />
+    <svg:path class="tampa" [attr.d]="formas().tampa" />
+  </svg:g>
+  <svg:path class="contorno" [attr.d]="formas().contorno" />
+  <svg:path class="icone" [attr.d]="desenho()" [attr.transform]="formas().icone" />
+  <svg:text [attr.x]="centro().horizontal" [attr.y]="centro().vertical + 14">{{ nome() }}</svg:text>
+</svg:g>

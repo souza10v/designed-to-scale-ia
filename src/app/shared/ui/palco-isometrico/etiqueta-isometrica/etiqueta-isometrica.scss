@@ -1,0 +1,19 @@
+@use 'variaveis' as v;
+
+line {
+  stroke: v.$contorno;
+  stroke-width: 1.1;
+}
+
+rect {
+  fill: v.$claro;
+  stroke: v.$contorno;
+  stroke-width: 1.4;
+  filter: drop-shadow(0 1.5px 0 v.$contorno);
+}
+
+text {
+  fill: v.$tinta;
+  font: 600 12px v.$fonte;
+  text-anchor: middle;
+}

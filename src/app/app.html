@@ -1,0 +1,13 @@
+<app-barra-topo
+  [escuro]="escuro()"
+  (abrirMenu)="menuAberto.set(true)"
+  (abrirBusca)="buscaAberta.set(true)"
+  (alternarTema)="alternaTema()"
+/>
+<app-menu-lateral [cursos]="cursos()" [aberto]="menuAberto()" (fechar)="menuAberto.set(false)" />
+<app-janela-busca
+  [itens]="itensDeBusca"
+  [aberto]="buscaAberta()"
+  (fechar)="buscaAberta.set(false)"
+/>
+<router-outlet />

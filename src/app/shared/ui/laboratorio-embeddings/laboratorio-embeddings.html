@@ -1,0 +1,22 @@
+<app-moldura-laboratorio
+  nomeLeitura="Vetores"
+  [metricas]="metricas()"
+  [resposta]="resultado().resposta"
+  [legenda]="legenda()"
+  [(lendo)]="lendo"
+  [(pausado)]="pausado"
+  [(execucao)]="execucao"
+>
+  @if (lendo()) {
+    <app-lista-vetores leitura [dimensoes]="cenario().dimensoes" [resultado]="resultado()" />
+  } @else {
+    <app-mapa-vetores
+      diagrama
+      [cenario]="cenario()"
+      [resultado]="resultado()"
+      [busca]="configuracao().busca"
+      [pausado]="pausado()"
+      [execucao]="execucao()"
+    />
+  }
+</app-moldura-laboratorio>

@@ -1,0 +1,8 @@
+<dl>
+  @for (metrica of metricas(); track metrica.nome) {
+    <div [class]="metrica.tom">
+      <dt><app-icone [nome]="metrica.icone" />{{ metrica.nome }}</dt>
+      <dd>{{ metrica.valor }}</dd>
+    </div>
+  }
+</dl>

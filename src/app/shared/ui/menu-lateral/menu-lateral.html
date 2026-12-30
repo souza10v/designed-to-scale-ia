@@ -1,0 +1,9 @@
+<dialog #janela aria-label="Menu" (close)="fechar.emit()" (click)="fechaPeloFundo($event)">
+  <div class="conteudo">
+    <button class="fechar" type="button" aria-label="Fechar menu" (click)="fechar.emit()">
+      <app-icone nome="fechar" />
+    </button>
+    <app-navegacao-principal (navegar)="fechar.emit()" />
+    <app-arvore-cursos [cursos]="cursos()" [licaoAtual]="licaoAtual()" (navegar)="fechar.emit()" />
+  </div>
+</dialog>

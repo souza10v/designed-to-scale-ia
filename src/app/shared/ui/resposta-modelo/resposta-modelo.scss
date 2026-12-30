@@ -1,0 +1,46 @@
+@use 'variaveis' as v;
+
+div {
+  padding: 8px 12px 9px;
+  border: 1px solid v.$contorno;
+  border-radius: 10px;
+  background: v.$claro;
+  box-shadow: v.$sombra-botao;
+  font-size: var(--fonte-resposta, 12px);
+  line-height: 1.45;
+}
+
+strong {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  text-transform: uppercase;
+  --tamanho-icone: 13px;
+}
+
+.certa {
+  background: v.$verde-suave;
+}
+
+.errada {
+  background: v.$rosa;
+
+  strong {
+    color: v.$rosa-texto;
+  }
+}
+
+.vazia {
+  background: v.$areia;
+}
+
+@media (max-width: v.$bp-medio) {
+  div {
+    font-size: 14px;
+  }
+
+  strong {
+    font-size: 12px;
+  }
+}

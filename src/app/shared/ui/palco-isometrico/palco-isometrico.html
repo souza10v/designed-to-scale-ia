@@ -1,0 +1,126 @@
+<svg [attr.viewBox]="area()" role="img" [attr.aria-label]="descricao()" [class.pausado]="pausado()">
+  <defs>
+    <pattern id="piso" width="32" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 0L32 16M32 0L0 16" />
+    </pattern>
+    <radialGradient id="luz">
+      <stop offset="45%" stop-color="#fff" />
+      <stop offset="100%" stop-color="#000" />
+    </radialGradient>
+    <mask id="recorte-piso">
+      <rect width="100%" height="100%" fill="url(#luz)" />
+    </mask>
+    <marker
+      id="ponta"
+      viewBox="0 0 10 10"
+      refX="8"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto"
+    >
+      <path d="M0 0L10 5L0 10Z" />
+    </marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="url(#piso)" mask="url(#recorte-piso)" />
+
+  @if (plataforma(); as plataforma) {
+    <path class="laje-sombra" [attr.d]="plataforma.laje.sombra" />
+    <path class="laje" [attr.d]="plataforma.laje.tampa" />
+    @for (pessoa of plataforma.pessoas; track pessoa.cor) {
+      <g class="pessoa" [attr.transform]="pessoa.transformacao">
+        <rect x="-8" y="-6" width="16" height="25" rx="6" [attr.fill]="pessoa.cor" />
+        <circle cy="-12" r="7" />
+      </g>
+    }
+    <g app-etiqueta-isometrica [centro]="plataforma.legenda" [linhas]="[publico()]"></g>
+  }
+
+  <ng-content select="[fundo]" />
+
+  @for (caminho of caminhos(); track caminho.traco) {
+    <path
+      class="caminho"
+      [class.ate-balao]="caminho.nome === 'resposta'"
+      [attr.d]="caminho.traco"
+      marker-end="url(#ponta)"
+    />
+  }
+  @for (rodada of [execucao()]; track rodada) {
+    @for (caminho of caminhos(); track caminho.traco) {
+      <circle
+        [attr.class]="'viajante ' + caminho.nome + ' ' + resposta().situacao"
+        r="4.5"
+        [style.offset-path]="caminho.trajeto"
+      />
+    }
+  }
+
+  <g
+    app-bloco-isometrico
+    cor="laranja"
+    [nome]="nomeEntrada()"
+    [icone]="iconeEntrada()"
+    [centro]="cena().busca"
+  ></g>
+  <g
+    app-bloco-isometrico
+    nome="Modelo"
+    icone="modelo"
+    [cor]="corModelo()"
+    [centro]="cena().modelo"
+  ></g>
+
+  @if (cena().caminhoResposta) {
+    <foreignObject class="balao" x="268" y="392" width="274" height="120">
+      <app-resposta-modelo [resposta]="resposta()" />
+    </foreignObject>
+  }
+
+  <g app-etiqueta-isometrica [centro]="cena().pergunta" [linhas]="linhasPergunta()"></g>
+  <g app-etiqueta-isometrica [centro]="cena().nomeColecao" [linhas]="[nomeColecao()]"></g>
+
+  @if (medidor(); as medidor) {
+    <g class="medidor">
+      <rect
+        [attr.x]="cena().contextoUtil.horizontal - 68"
+        [attr.y]="cena().contextoUtil.vertical - 12"
+        width="136"
+        height="24"
+        rx="12"
+      />
+      <text
+        [attr.x]="cena().contextoUtil.horizontal - 58"
+        [attr.y]="cena().contextoUtil.vertical + 4"
+      >
+        {{ medidor.rotulo }}
+      </text>
+      <rect
+        class="fundo"
+        [attr.x]="cena().contextoUtil.horizontal - 23"
+        [attr.y]="cena().contextoUtil.vertical - 4"
+        width="44"
+        height="8"
+        rx="4"
+      />
+      <rect
+        [attr.class]="'medida ' + medidor.tom"
+        [attr.x]="cena().contextoUtil.horizontal - 23"
+        [attr.y]="cena().contextoUtil.vertical - 4"
+        [attr.width]="(44 * medidor.percentual) / 100"
+        height="8"
+        rx="4"
+      />
+      <text
+        class="valor"
+        [attr.x]="cena().contextoUtil.horizontal + 59"
+        [attr.y]="cena().contextoUtil.vertical + 4"
+      >
+        {{ medidor.valor }}
+      </text>
+    </g>
+  }
+
+  <ng-content select="[frente]" />
+</svg>

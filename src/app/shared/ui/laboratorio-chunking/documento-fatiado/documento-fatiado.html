@@ -1,0 +1,24 @@
+<h3>{{ nome() }}</h3>
+
+@for (secao of secoes(); track secao.indice) {
+  <h4>
+    <ng-container *ngTemplateOutlet="linha; context: { $implicit: secao.titulo }" />
+  </h4>
+  <p>
+    <ng-container *ngTemplateOutlet="linha; context: { $implicit: secao.corpo }" />
+  </p>
+}
+
+<ng-template #linha let-segmentos>
+  @for (segmento of segmentos; track segmento.inicio) {
+    @if (segmento.comecaPedaco) {
+      <b class="corte" [class.escolhido]="segmento.escolhido">{{ segmento.pedaco + 1 }}</b>
+    }
+    <span
+      class="texto"
+      [class.impar]="segmento.pedaco % 2 === 1"
+      [class.escolhido]="segmento.escolhido"
+      [class.fato]="segmento.fato"
+      >{{ segmento.texto }}</span>{{ ' ' }}
+  }
+</ng-template>

@@ -1,0 +1,13 @@
+<nav aria-label="Principal">
+  @for (item of itens; track item.rota) {
+    <a
+      [routerLink]="item.rota"
+      routerLinkActive="ativo"
+      ariaCurrentWhenActive="page"
+      (click)="navegar.emit()"
+    >
+      <app-icone [nome]="item.icone" />
+      {{ item.rotulo }}
+    </a>
+  }
+</nav>

@@ -1,0 +1,14 @@
+<label [class.inativo]="desativado()">
+  <span
+    >{{ rotulo() }} <b>{{ valorFormatado() }}</b></span
+  >
+  <input
+    type="range"
+    [min]="minimo()"
+    [max]="maximo()"
+    [step]="passo()"
+    [disabled]="desativado()"
+    [value]="valor()"
+    (input)="muda($event)"
+  />
+</label>

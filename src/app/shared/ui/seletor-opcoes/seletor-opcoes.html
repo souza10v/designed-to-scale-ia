@@ -1,0 +1,11 @@
+<div role="group" [attr.aria-label]="rotulo()">
+  @for (opcao of opcoes(); track opcao.valor) {
+    <button
+      type="button"
+      [attr.aria-pressed]="opcao.valor === valor()"
+      (click)="valor.set(opcao.valor)"
+    >
+      {{ opcao.texto }}
+    </button>
+  }
+</div>

@@ -1,0 +1,43 @@
+@use 'variaveis' as v;
+
+dialog {
+  width: min(330px, 90vw);
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid v.$contorno;
+  background: v.$fundo;
+  color: v.$tinta;
+}
+
+dialog::backdrop {
+  background: rgb(29 27 24 / 35%);
+}
+
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))
+    calc(12px + env(safe-area-inset-left));
+}
+
+.fechar {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  align-self: flex-end;
+  border: 1px solid v.$linha-forte;
+  border-radius: 9px;
+  background: v.$claro;
+}
+
+app-arvore-cursos {
+  flex: 1;
+  padding-top: 14px;
+  border-top: 1px solid v.$linha;
+}

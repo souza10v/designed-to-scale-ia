@@ -1,0 +1,23 @@
+<main class="pagina">
+  <p>Resumos</p>
+  <h1>O curso em uma página</h1>
+  <p class="descricao">
+    A ideia principal de cada etapa, para consultar depois. Cada cartão leva à etapa que mostra
+    aquilo em movimento.
+  </p>
+
+  @for (licao of licoes; track licao.dados.id) {
+    <h2>{{ licao.titulo }}</h2>
+    <ol class="grade-cartoes">
+      @for (etapa of licao.dados.etapas; track etapa.rotulo; let indice = $index) {
+        <li>
+          <a class="cartao cartao-link" [routerLink]="['/licoes', licao.dados.id, indice + 1]">
+            <h3>{{ etapa.titulo }}</h3>
+            <p>{{ etapa.destaque }}</p>
+            <span class="rodape">Etapa {{ indice + 1 }}<app-icone nome="avancar" /></span>
+          </a>
+        </li>
+      }
+    </ol>
+  }
+</main>

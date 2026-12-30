@@ -1,0 +1,72 @@
+@use 'variaveis' as v;
+
+:host {
+  display: block;
+  min-height: 0;
+}
+
+app-palco-isometrico {
+  height: 100%;
+}
+
+.laje {
+  fill: v.$claro;
+  stroke: v.$contorno;
+  stroke-width: 1.4;
+}
+
+.laje-sombra {
+  fill: v.$linha;
+  stroke: v.$contorno;
+  stroke-width: 1.4;
+  filter: drop-shadow(0 7px 7px rgb(60 40 20 / 18%));
+}
+
+.fatia {
+  stroke: #1d1b18;
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+
+  text {
+    fill: #1d1b18;
+    stroke: none;
+    font: 700 12px v.$fonte;
+    text-anchor: middle;
+  }
+}
+
+.comum {
+  --tampa: #dfebf7;
+  --frente: #b8d1ea;
+  --lado: #a5c4e2;
+}
+
+.enviado {
+  --tampa: #fbdcc3;
+  --frente: #f4bb91;
+  --lado: #e9a97c;
+}
+
+.completo {
+  --tampa: #d6eac0;
+  --frente: #b5d694;
+  --lado: #a0c67c;
+}
+
+.tampa {
+  fill: var(--tampa);
+}
+
+.frente {
+  fill: var(--frente);
+}
+
+.lado {
+  fill: var(--lado);
+}
+
+.repetido {
+  fill: #c9b8e8;
+  stroke: none;
+  opacity: 0.75;
+}

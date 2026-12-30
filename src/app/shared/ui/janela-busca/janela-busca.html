@@ -1,0 +1,27 @@
+<dialog #janela aria-label="Buscar" (close)="fechar.emit()" (click)="fechaPeloFundo($event)">
+  <div class="topo">
+    <app-icone nome="lupa" />
+    <input
+      type="search"
+      aria-label="Buscar lições e conceitos"
+      placeholder="Buscar lições e conceitos…"
+      autofocus
+      [value]="termo()"
+      (input)="mudaTermo($event)"
+    />
+    <button type="button" (click)="fechar.emit()">esc</button>
+  </div>
+  <ul>
+    @for (item of resultados(); track item.titulo + item.origem) {
+      <li>
+        <a [routerLink]="item.rota" (click)="fechar.emit()">
+          <strong>{{ item.titulo }}</strong>
+          <span>{{ item.origem }}</span>
+          <p>{{ item.texto }}</p>
+        </a>
+      </li>
+    } @empty {
+      <li class="vazio">Nada encontrado para "{{ termo() }}".</li>
+    }
+  </ul>
+</dialog>

@@ -1,0 +1,27 @@
+<main class="pagina">
+  <p>Cursos</p>
+  <h1>Do primeiro prompt à produção</h1>
+  <p class="descricao">
+    Seis cursos de engenharia de IA. Cada um acompanha um caso do começo ao fim.
+  </p>
+
+  <ol class="grade-cartoes">
+    @for (curso of cursos(); track curso.id) {
+      <li>
+        <a class="cartao cartao-link" [routerLink]="['/cursos', curso.id]">
+          <h2>
+            <span class="selo" [class]="'cor-' + curso.numero">{{ curso.numero }}</span>
+            {{ curso.titulo }}
+          </h2>
+          <p>{{ curso.descricao }}</p>
+          <p>Caso: {{ curso.caso }}.</p>
+          <span class="rodape">
+            {{ curso.concluidas }} de {{ curso.licoes.length }} lições
+            {{ curso.opcional ? '· Opcional' : '' }}
+            <app-icone nome="avancar" />
+          </span>
+        </a>
+      </li>
+    }
+  </ol>
+</main>

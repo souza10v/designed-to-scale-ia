@@ -1,0 +1,70 @@
+@if (exercicio(); as exercicio) {
+  <main>
+    <div class="cabecalho">
+      <p class="trilha">
+        <a routerLink="/exercicios"><app-icone nome="voltar" />Praticar</a>
+        <span>/</span>
+        Resolva o incidente
+      </p>
+      <div class="linha">
+        <span class="selo"><app-icone nome="incidente" /></span>
+        <h1>{{ exercicio.titulo }}</h1>
+        <app-etiquetas [minutos]="exercicio.minutos" [nivel]="exercicio.nivel" />
+      </div>
+    </div>
+
+    @switch (exercicio.assunto) {
+      @case ('chunking') {
+        <app-laboratorio-chunking
+          class="cartao"
+          [cenario]="exercicio.cenario"
+          [configuracao]="configuracaoAtual(exercicio)"
+        />
+      }
+      @case ('embeddings') {
+        <app-laboratorio-embeddings
+          class="cartao"
+          [cenario]="exercicio.cenario"
+          [configuracao]="configuracaoAtual(exercicio)"
+        />
+      }
+      @case ('hibrida') {
+        <app-laboratorio-hibrido
+          class="cartao"
+          [cenario]="exercicio.cenario"
+          [configuracao]="configuracaoAtual(exercicio)"
+        />
+      }
+    }
+
+    <section class="cartao questao">
+      <div class="conteudo" tabindex="0" role="region" aria-label="Exercício">
+        @for (paragrafo of exercicio.situacao; track paragrafo) {
+          <p>{{ paragrafo }}</p>
+        }
+        <h2>{{ exercicio.pergunta }}</h2>
+        <app-opcoes-exercicio
+          [opcoes]="exercicio.opcoes"
+          [escolhida]="escolhida()"
+          (escolher)="escolhe($event)"
+        />
+      </div>
+      <div class="navegacao">
+        <button class="botao" type="button" [disabled]="!escolhida()" (click)="desfaz()">
+          <app-icone nome="desfazer" />
+          Desfazer
+        </button>
+        <a
+          class="botao"
+          [class.botao-verde]="escolhida()?.certa"
+          [routerLink]="['/licoes', exercicio.licao]"
+        >
+          Lição: {{ licao()?.titulo }}
+          <app-icone nome="avancar" />
+        </a>
+      </div>
+    </section>
+  </main>
+} @else {
+  <app-nao-encontrado />
+}

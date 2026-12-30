@@ -1,0 +1,151 @@
+@use 'variaveis' as v;
+
+:host {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: block;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: v.$altura-topo;
+  padding: calc(4px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) 4px
+    calc(22px + env(safe-area-inset-left));
+  border-bottom: 1px solid v.$linha-forte;
+  background: linear-gradient(v.$folha, v.$fundo);
+  box-shadow: 0 8px 18px -16px rgb(80 60 35 / 60%);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-right: 34px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.grifo {
+  background: linear-gradient(transparent 62%, v.$verde 62%);
+}
+
+app-navegacao-principal {
+  margin-right: auto;
+}
+
+.controle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 29px;
+  height: 29px;
+  padding: 0 7px;
+  border: 1px solid v.$linha-forte;
+  border-radius: 9px;
+  background: v.$folha;
+  color: v.$tinta-media;
+
+  &:hover {
+    background: v.$claro;
+  }
+}
+
+.menu {
+  display: none;
+}
+
+.busca {
+  width: 284px;
+  justify-content: flex-start;
+  padding: 0 7px 0 11px;
+}
+
+.dica {
+  flex: 1;
+  overflow: hidden;
+  color: v.$suave;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+kbd {
+  padding: 0 5px;
+  border: 1px solid v.$linha-forte;
+  border-radius: 5px;
+  color: v.$suave;
+  font: 600 11px/1.5 v.$fonte;
+}
+
+.credito {
+  display: grid;
+  margin-left: 6px;
+  line-height: 1.25;
+
+  span {
+    color: v.$suave;
+    font-size: 10px;
+  }
+
+  strong {
+    background: linear-gradient(transparent 62%, v.$verde 62%);
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 1340px) {
+  .marca {
+    margin-right: 24px;
+  }
+
+  .busca {
+    width: 230px;
+  }
+}
+
+@media (max-width: v.$bp-largo) {
+  .menu {
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+  }
+
+  app-navegacao-principal {
+    display: none;
+  }
+
+  .marca {
+    margin-right: auto;
+  }
+}
+
+@media (max-width: v.$bp-medio) {
+  header {
+    padding-right: calc(12px + env(safe-area-inset-right));
+    padding-left: calc(12px + env(safe-area-inset-left));
+    min-height: 54px;
+  }
+
+  .controle {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .dica,
+  kbd,
+  .credito {
+    display: none;
+  }
+
+  .marca {
+    font-size: 16px;
+  }
+}

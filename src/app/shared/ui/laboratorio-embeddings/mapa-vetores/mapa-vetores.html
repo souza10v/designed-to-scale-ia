@@ -1,0 +1,76 @@
+<app-palco-isometrico
+  [nomeEntrada]="porSignificado() ? 'Embedding' : 'Palavras'"
+  [iconeEntrada]="porSignificado() ? 'vetor' : 'lupa'"
+  [cena]="cena()"
+  [descricao]="descricao()"
+  [publico]="cenario().publico"
+  [pergunta]="resultado().pergunta.texto"
+  [nomeColecao]="cenario().documento"
+  [resposta]="resultado().resposta"
+  [medidor]="medidor()"
+  [pausado]="pausado()"
+  [execucao]="execucao()"
+>
+  <svg:g fundo>
+    <svg:path class="laje-sombra" [attr.d]="base().sombra" />
+    <svg:path class="laje" [attr.d]="base().tampa" />
+    @for (celula of celulas(); track celula.indice) {
+      <svg:path
+        [attr.class]="celula.classe"
+        [class.apagada]="celula.apagada"
+        [attr.d]="celula.traco"
+      />
+    }
+    @if (porSignificado()) {
+      @for (ligacao of pino().ligacoes; track ligacao.id) {
+        <svg:line
+          class="ligacao"
+          [attr.x1]="pino().pe.horizontal"
+          [attr.y1]="pino().pe.vertical"
+          [attr.x2]="ligacao.destino.horizontal"
+          [attr.y2]="ligacao.destino.vertical"
+        />
+      }
+    }
+    @for (cubo of cubos(); track cubo.id) {
+      <svg:g [attr.class]="cubo.classe">
+        <svg:path class="frente" [attr.d]="cubo.frente" />
+        <svg:path class="lado" [attr.d]="cubo.lado" />
+        <svg:path class="tampa" [attr.d]="cubo.tampa" />
+      </svg:g>
+    }
+    @if (porSignificado()) {
+      <svg:line
+        class="haste"
+        [attr.x1]="pino().pe.horizontal"
+        [attr.y1]="pino().pe.vertical"
+        [attr.x2]="pino().cabeca.horizontal"
+        [attr.y2]="pino().cabeca.vertical"
+      />
+      <svg:circle
+        class="cabeca"
+        r="8"
+        [attr.cx]="pino().cabeca.horizontal"
+        [attr.cy]="pino().cabeca.vertical"
+      />
+      <svg:text
+        class="sinal"
+        [attr.x]="pino().cabeca.horizontal"
+        [attr.y]="pino().cabeca.vertical + 4"
+      >
+        ?
+      </svg:text>
+    }
+  </svg:g>
+
+  <svg:g frente>
+    @for (etiqueta of etiquetas(); track etiqueta.id) {
+      <svg:g
+        app-etiqueta-isometrica
+        [centro]="etiqueta.centro"
+        [ancora]="etiqueta.ancora"
+        [linhas]="[etiqueta.texto]"
+      ></svg:g>
+    }
+  </svg:g>
+</app-palco-isometrico>

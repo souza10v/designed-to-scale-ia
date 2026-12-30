@@ -1,0 +1,46 @@
+$fundo: var(--fundo);
+$folha: var(--folha);
+$cartao: var(--cartao);
+$palco: var(--palco);
+$claro: var(--claro);
+$tinta: var(--tinta);
+$tinta-media: var(--tinta-media);
+$suave: var(--suave);
+$linha: var(--linha);
+$linha-forte: var(--linha-forte);
+$grade: var(--grade);
+$verde: var(--verde);
+$verde-suave: var(--verde-suave);
+$verde-borda: var(--verde-borda);
+$sobre-verde: var(--sobre-verde);
+$areia: var(--areia);
+$menta: var(--menta);
+$violeta: var(--violeta);
+$azul: var(--azul);
+$rosa: var(--rosa);
+$rosa-texto: var(--rosa-texto);
+$rosa-suave: var(--rosa-suave);
+$rosa-linha: var(--rosa-linha);
+$azul-texto: var(--azul-texto);
+$marca-texto: var(--marca-texto);
+$pedaco-par: var(--pedaco-par);
+$pedaco-impar: var(--pedaco-impar);
+$ok: var(--ok);
+$aviso: var(--aviso);
+$erro: var(--erro);
+$contorno: var(--contorno);
+$brilho: var(--brilho);
+
+$sombra-botao: var(--sombra-botao);
+$sombra-cartao:
+  inset 0 1px 0 var(--brilho),
+  0 1px 2px rgb(80 60 35 / 6%),
+  0 8px 20px -14px rgb(80 60 35 / 35%);
+
+$raio-botao: 8px;
+$raio: 12px;
+$altura-topo: 47px;
+$bp-largo: 1180px;
+$bp-medio: 860px;
+
+$fonte: 'JetBrains Mono Variable', ui-monospace, monospace;

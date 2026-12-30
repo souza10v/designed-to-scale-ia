@@ -1,0 +1,34 @@
+<app-seletor-opcoes
+  rotulo="Como dividir"
+  [opcoes]="estrategias"
+  [valor]="configuracao().estrategia"
+  (valorChange)="muda({ estrategia: $event })"
+/>
+<app-controle-faixa
+  rotulo="Tamanho"
+  [minimo]="8"
+  [maximo]="80"
+  [passo]="4"
+  [desativado]="porSecao()"
+  [valor]="configuracao().tamanho"
+  (valorChange)="mudaTamanho($event)"
+/>
+<app-controle-faixa
+  rotulo="Sobreposição"
+  [maximo]="limiteSobreposicao()"
+  [passo]="4"
+  [desativado]="porSecao()"
+  [valor]="configuracao().sobreposicao"
+  (valorChange)="muda({ sobreposicao: $event })"
+/>
+<app-controle-faixa
+  rotulo="Enviados"
+  [minimo]="1"
+  [maximo]="5"
+  [valor]="configuracao().quantidade"
+  (valorChange)="muda({ quantidade: $event })"
+/>
+
+<button class="restaurar" type="button" [disabled]="!alterada()" (click)="restaurar.emit()">
+  Restaurar
+</button>

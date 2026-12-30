@@ -1,0 +1,84 @@
+@use 'variaveis' as v;
+
+:host {
+  display: block;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.linha {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 5px;
+  padding: 6px 12px;
+  border: 1px solid v.$linha;
+  border-radius: v.$raio-botao;
+  background: v.$claro;
+  font-size: 12px;
+  line-height: 1.4;
+
+  p {
+    flex: 1;
+  }
+
+  p span {
+    color: v.$suave;
+    white-space: nowrap;
+  }
+}
+
+.pergunta {
+  position: sticky;
+  top: 0;
+  border-color: v.$contorno;
+  background: v.$areia;
+}
+
+.enviado {
+  border-color: v.$contorno;
+}
+
+.necessario .nota {
+  padding: 0 5px;
+  background: v.$marca-texto;
+}
+
+.fora {
+  opacity: 0.45;
+}
+
+.barras {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 28px;
+  border-bottom: 1px solid v.$suave;
+
+  span {
+    width: 7px;
+    min-height: 1px;
+    background: #7fa9d3;
+  }
+
+  .negativa {
+    background: #dc8b7f;
+  }
+}
+
+.dimensoes {
+  margin-top: 8px;
+  color: v.$suave;
+  font-size: 12px;
+}
+
+@media (max-width: v.$bp-medio) {
+  .linha {
+    font-size: 14px;
+  }
+
+  .barras span {
+    width: 5px;
+  }
+}

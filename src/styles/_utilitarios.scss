@@ -1,0 +1,135 @@
+@use 'variaveis' as v;
+
+.cartao {
+  border: 1px solid v.$linha;
+  border-radius: v.$raio;
+  background: v.$cartao;
+  box-shadow: v.$sombra-cartao;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 33px;
+  padding: 4px 13px;
+  border: 1px solid v.$contorno;
+  border-radius: v.$raio-botao;
+  background: v.$claro;
+  box-shadow: v.$sombra-botao;
+  font-weight: 600;
+  line-height: 1.2;
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+  }
+}
+
+.botao-verde {
+  justify-content: space-between;
+  border-color: v.$verde-borda;
+  background: v.$verde;
+  box-shadow:
+    inset 0 1px 0 v.$brilho,
+    1.5px 2px 0 v.$verde-borda;
+  color: v.$sobre-verde;
+  font-weight: 700;
+}
+
+.sobretitulo {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pagina {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px calc(28px + env(safe-area-inset-right)) calc(44px + env(safe-area-inset-bottom))
+    calc(28px + env(safe-area-inset-left));
+
+  h1 {
+    margin: 4px 0 6px;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .descricao {
+    max-width: 96ch;
+    color: v.$suave;
+  }
+}
+
+.grade-cartoes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.cartao-link {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  min-height: 148px;
+  padding: 16px;
+
+  h2,
+  h3 {
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  p {
+    color: v.$suave;
+  }
+
+  .rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+}
+
+a.cartao-link:hover {
+  border-color: v.$linha-forte;
+  background: v.$claro;
+}
+
+@media (max-width: v.$bp-medio) {
+  body {
+    font-size: 14px;
+  }
+
+  .botao {
+    min-height: 44px;
+  }
+
+  .pagina {
+    padding: 18px calc(14px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom))
+      calc(14px + env(safe-area-inset-left));
+  }
+
+  .grade-cartoes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

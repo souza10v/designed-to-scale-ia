@@ -1,0 +1,94 @@
+@if (licao(); as licao) {
+  <div class="janela">
+    <aside class="lateral">
+      <app-arvore-cursos [cursos]="cursos()" [licaoAtual]="licao.id" />
+    </aside>
+
+    @if (etapaAtual(); as etapaAtual) {
+      <main class="folha">
+        <div class="cabecalho">
+          <p class="trilha">
+            <a [routerLink]="['/cursos', curso()?.id]"
+              >0{{ curso()?.numero }}. {{ curso()?.titulo }}</a
+            >
+            <span>/</span>
+            {{ posicao() }}
+          </p>
+          <div class="linha">
+            <h1>{{ resumo()?.titulo }}</h1>
+            <app-etiquetas
+              [minutos]="licao.minutos"
+              [nivel]="licao.nivel"
+              [etapas]="licao.etapas.length"
+            />
+          </div>
+          <p class="subtitulo">{{ licao.resumo }}</p>
+        </div>
+
+        @switch (licao.assunto) {
+          @case ('chunking') {
+            <app-palco-chunking
+              [licao]="licao"
+              [numero]="numero()"
+              [(pausado)]="pausado"
+              [(execucao)]="execucao"
+            />
+          }
+          @case ('embeddings') {
+            <app-palco-embeddings
+              [licao]="licao"
+              [numero]="numero()"
+              [(pausado)]="pausado"
+              [(execucao)]="execucao"
+            />
+          }
+          @case ('hibrida') {
+            <app-palco-hibrida
+              [licao]="licao"
+              [numero]="numero()"
+              [(pausado)]="pausado"
+              [(execucao)]="execucao"
+            />
+          }
+        }
+        <app-linha-etapas
+          class="cartao"
+          [etapas]="licao.etapas"
+          [atual]="numero()"
+          [vistas]="vistas()"
+          (escolher)="vaiPara($event)"
+        />
+      </main>
+
+      <div class="trilho">
+        <app-explicacao-etapa
+          class="cartao"
+          [etapa]="etapaAtual"
+          [numero]="numero()"
+          [total]="licao.etapas.length"
+          [proxima]="proxima()"
+          [mudancas]="mudancas()"
+          (voltar)="volta()"
+          (avancar)="avanca()"
+        />
+        <section class="cartao objetivos">
+          <h2 class="sobretitulo">Você vai aprender</h2>
+          <ul>
+            @for (objetivo of licao.objetivos; track objetivo.texto) {
+              <li [class.feito]="vistas().includes(objetivo.etapa)">
+                <span class="caixa">
+                  @if (vistas().includes(objetivo.etapa)) {
+                    <app-icone nome="certo" />
+                  }
+                </span>
+                {{ objetivo.texto }}
+              </li>
+            }
+          </ul>
+        </section>
+      </div>
+    }
+  </div>
+} @else {
+  <app-nao-encontrado />
+}

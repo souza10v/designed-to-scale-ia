@@ -1,0 +1,41 @@
+<app-seletor-opcoes
+  rotulo="Como buscar"
+  [opcoes]="buscas"
+  [valor]="configuracao().busca"
+  (valorChange)="muda({ busca: $event })"
+/>
+<app-controle-faixa
+  rotulo="Enviados"
+  [minimo]="1"
+  [maximo]="5"
+  [valor]="configuracao().quantidade"
+  (valorChange)="muda({ quantidade: $event })"
+/>
+<app-controle-faixa
+  rotulo="Mínima"
+  [maximo]="0.95"
+  [passo]="0.05"
+  [desativado]="porPalavras()"
+  [valor]="configuracao().notaMinima"
+  (valorChange)="muda({ notaMinima: $event })"
+/>
+<app-controle-faixa
+  rotulo="Regiões"
+  [minimo]="1"
+  [maximo]="totalRegioes()"
+  [desativado]="porPalavras()"
+  [valor]="configuracao().regioes"
+  (valorChange)="muda({ regioes: $event })"
+/>
+<label class="vigentes">
+  <input
+    type="checkbox"
+    [checked]="configuracao().somenteVigentes"
+    (change)="mudaVigentes($event)"
+  />
+  Só vigentes
+</label>
+
+<button class="restaurar" type="button" [disabled]="!alterada()" (click)="restaurar.emit()">
+  Restaurar
+</button>

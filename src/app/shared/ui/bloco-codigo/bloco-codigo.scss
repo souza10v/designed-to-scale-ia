@@ -1,0 +1,49 @@
+@use 'variaveis' as v;
+
+:host {
+  display: block;
+  overflow: hidden;
+  border: 1px solid v.$linha-forte;
+  border-radius: 10px;
+  background: v.$claro;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 11px;
+  border-bottom: 1px solid v.$linha;
+  color: v.$suave;
+  font-size: 11px;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 11px;
+  border: 0;
+  background: none;
+  color: v.$tinta;
+  font-weight: 600;
+  --tamanho-icone: 12px;
+}
+
+pre {
+  overflow-x: auto;
+  margin: 0;
+  padding: 10px 11px;
+  font: 11px/1.6 v.$fonte;
+}
+
+@media (max-width: v.$bp-medio) {
+  button {
+    min-height: 44px;
+  }
+
+  pre {
+    font-size: 12px;
+  }
+}

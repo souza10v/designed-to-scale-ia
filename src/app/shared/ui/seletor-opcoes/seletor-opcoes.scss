@@ -1,0 +1,38 @@
+@use 'variaveis' as v;
+
+div {
+  display: flex;
+}
+
+button {
+  min-height: 27px;
+  padding: 2px 10px;
+  border: 1px solid v.$contorno;
+  background: v.$claro;
+  box-shadow: v.$sombra-botao;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+button:first-child {
+  border-radius: v.$raio-botao 0 0 v.$raio-botao;
+}
+
+button:last-child {
+  margin-left: -1px;
+  border-radius: 0 v.$raio-botao v.$raio-botao 0;
+}
+
+button[aria-pressed='true'] {
+  background: v.$verde;
+  color: v.$sobre-verde;
+}
+
+@media (max-width: v.$bp-medio) {
+  button {
+    flex: 1;
+    min-height: 42px;
+    font-size: 13px;
+  }
+}

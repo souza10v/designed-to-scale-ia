@@ -1,0 +1,141 @@
+@use 'variaveis' as v;
+
+:host {
+  display: block;
+  min-height: 0;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+pattern path {
+  fill: none;
+  stroke: v.$grade;
+  stroke-width: 0.8;
+}
+
+marker path {
+  fill: v.$contorno;
+}
+
+.laje {
+  fill: v.$claro;
+  stroke: v.$contorno;
+  stroke-width: 1.4;
+}
+
+.laje-sombra {
+  fill: v.$linha;
+  stroke: v.$contorno;
+  stroke-width: 1.4;
+  filter: drop-shadow(0 7px 7px rgb(60 40 20 / 18%));
+}
+
+.pessoa {
+  stroke: #1d1b18;
+  stroke-width: 1.5;
+
+  circle {
+    fill: #fdf8f1;
+  }
+}
+
+.caminho {
+  fill: none;
+  stroke: v.$contorno;
+  stroke-width: 1.8;
+}
+
+.medidor {
+  rect {
+    fill: v.$claro;
+    stroke: v.$contorno;
+    stroke-width: 1.4;
+    filter: drop-shadow(0 1.5px 0 v.$contorno);
+  }
+
+  text {
+    fill: v.$tinta;
+    font: 600 12px v.$fonte;
+  }
+
+  .valor {
+    text-anchor: end;
+  }
+
+  .fundo,
+  .medida {
+    fill: v.$linha;
+    stroke: none;
+    filter: none;
+  }
+
+  .ok {
+    fill: v.$ok;
+  }
+
+  .aviso {
+    fill: v.$aviso;
+  }
+
+  .erro {
+    fill: v.$erro;
+  }
+}
+
+.viajante {
+  stroke: #1d1b18;
+  stroke-width: 1.2;
+  offset-rotate: 0deg;
+  animation: percorre 1.9s linear infinite;
+}
+
+.pergunta {
+  fill: #f2b184;
+}
+
+.pedaco {
+  fill: #a9d295;
+}
+
+.resposta {
+  fill: #a9c8e6;
+
+  &.errada {
+    fill: v.$erro;
+  }
+
+  &.certa {
+    fill: #a9d295;
+  }
+}
+
+.pausado .viajante {
+  animation-play-state: paused;
+}
+
+@keyframes percorre {
+  from {
+    offset-distance: 0%;
+  }
+
+  to {
+    offset-distance: 100%;
+  }
+}
+
+.balao {
+  overflow: visible;
+  --fonte-resposta: 11px;
+}
+
+@container laboratorio (max-width: 760px) {
+  .ate-balao,
+  .viajante.resposta,
+  .balao {
+    display: none;
+  }
+}

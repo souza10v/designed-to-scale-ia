@@ -1,0 +1,42 @@
+<app-palco-isometrico
+  nomeEntrada="Busca"
+  iconeEntrada="lupa"
+  [cena]="cena()"
+  [descricao]="descricao()"
+  [publico]="cenario().publico"
+  [pergunta]="cenario().pergunta"
+  [nomeColecao]="cenario().documento"
+  [resposta]="resultado().resposta"
+  [medidor]="medidor()"
+  [pausado]="pausado()"
+  [execucao]="execucao()"
+>
+  <svg:g fundo>
+    <svg:path class="laje-sombra" [attr.d]="base().sombra" />
+    <svg:path class="laje" [attr.d]="base().tampa" />
+    @for (fatia of fatias(); track fatia.indice) {
+      <svg:g [attr.class]="'fatia ' + fatia.classe">
+        <svg:path class="frente" [attr.d]="fatia.frente" />
+        <svg:path class="lado" [attr.d]="fatia.lado" />
+        <svg:path class="tampa" [attr.d]="fatia.tampa" />
+        @if (fatia.repetido) {
+          <svg:path class="repetido" [attr.d]="fatia.repetido" />
+        }
+        @if (fatia.posicaoNumero) {
+          <svg:text [attr.transform]="fatia.posicaoNumero">{{ fatia.numero }}</svg:text>
+        }
+      </svg:g>
+    }
+  </svg:g>
+
+  <svg:g frente>
+    @for (etiqueta of etiquetas(); track etiqueta.id) {
+      <svg:g
+        app-etiqueta-isometrica
+        [centro]="etiqueta.centro"
+        [ancora]="etiqueta.ancora"
+        [linhas]="[etiqueta.texto]"
+      ></svg:g>
+    }
+  </svg:g>
+</app-palco-isometrico>

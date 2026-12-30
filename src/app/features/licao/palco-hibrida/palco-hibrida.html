@@ -1,0 +1,13 @@
+<app-laboratorio-hibrido
+  class="cartao"
+  [cenario]="licao().cenario"
+  [configuracao]="configuracao()"
+  [(pausado)]="pausado"
+  [(execucao)]="execucao"
+/>
+<app-controles-hibrida
+  class="cartao"
+  [(configuracao)]="configuracao"
+  [alterada]="alterada()"
+  (restaurar)="restaura()"
+/>

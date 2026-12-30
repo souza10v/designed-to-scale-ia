@@ -1,0 +1,32 @@
+<header>
+  <button class="controle menu" type="button" aria-label="Abrir menu" (click)="abrirMenu.emit()">
+    <app-icone nome="menu" />
+  </button>
+
+  <a class="marca" routerLink="/">
+    <img src="favicon.svg" width="26" height="26" alt="" />
+    <span>Engenharia <span class="grifo">de IA</span></span>
+  </a>
+
+  <app-navegacao-principal />
+
+  <button class="controle busca" type="button" (click)="abrirBusca.emit()">
+    <app-icone nome="lupa" />
+    <span class="dica">Buscar lições e conceitos…</span>
+    <kbd>⌘K</kbd>
+  </button>
+
+  <button
+    class="controle"
+    type="button"
+    [attr.aria-label]="escuro() ? 'Usar tema claro' : 'Usar tema escuro'"
+    (click)="alternarTema.emit()"
+  >
+    <app-icone [nome]="escuro() ? 'sol' : 'lua'" />
+  </button>
+
+  <a class="credito" href="https://x.com/DilumSanjaya" target="_blank" rel="noopener">
+    <span>inspirado em</span>
+    <strong>&#64;DilumSanjaya</strong>
+  </a>
+</header>

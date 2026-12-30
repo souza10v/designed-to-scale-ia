@@ -1,0 +1,21 @@
+<app-moldura-laboratorio
+  nomeLeitura="Documento"
+  [metricas]="metricas()"
+  [resposta]="resultado().resposta"
+  [legenda]="legenda()"
+  [(lendo)]="lendo"
+  [(pausado)]="pausado"
+  [(execucao)]="execucao"
+>
+  @if (lendo()) {
+    <app-documento-fatiado leitura [nome]="cenario().documento" [secoes]="resultado().secoes" />
+  } @else {
+    <app-diagrama-rag
+      diagrama
+      [cenario]="cenario()"
+      [resultado]="resultado()"
+      [pausado]="pausado()"
+      [execucao]="execucao()"
+    />
+  }
+</app-moldura-laboratorio>

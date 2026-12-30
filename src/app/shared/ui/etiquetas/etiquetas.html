@@ -1,0 +1,5 @@
+<span class="areia"><app-icone nome="relogio" />{{ minutos() }} min</span>
+<span class="menta"><app-icone nome="nivel" />{{ nivel() }}</span>
+@if (etapas(); as total) {
+  <span class="violeta"><app-icone nome="etapas" />{{ total }} etapas</span>
+}

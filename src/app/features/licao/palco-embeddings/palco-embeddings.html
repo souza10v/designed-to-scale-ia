@@ -1,0 +1,14 @@
+<app-laboratorio-embeddings
+  class="cartao"
+  [cenario]="licao().cenario"
+  [configuracao]="configuracao()"
+  [(pausado)]="pausado"
+  [(execucao)]="execucao"
+/>
+<app-controles-embeddings
+  class="cartao"
+  [(configuracao)]="configuracao"
+  [alterada]="alterada()"
+  [totalRegioes]="totalRegioes()"
+  (restaurar)="restaura()"
+/>

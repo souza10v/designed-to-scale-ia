@@ -1,0 +1,112 @@
+@use 'variaveis' as v;
+
+:host {
+  display: block;
+  padding: 8px 12px 6px;
+  container-type: inline-size;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+
+  span {
+    color: v.$suave;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+}
+
+ol {
+  display: flex;
+}
+
+li {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+
+  & + li::before {
+    position: absolute;
+    top: 12px;
+    right: 50%;
+    width: 100%;
+    height: 1px;
+    background: v.$linha-forte;
+    content: '';
+  }
+
+  &.vista + .vista::before {
+    top: 11.5px;
+    height: 2px;
+    background: v.$verde-borda;
+  }
+}
+
+button {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 3px;
+  justify-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 1px 0 0;
+  border: 0;
+  background: none;
+  align-content: start;
+}
+
+.numero {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  border: 1px solid v.$suave;
+  border-radius: 50%;
+  background: v.$cartao;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.rotulo {
+  display: flex;
+  justify-content: center;
+  width: 0;
+  color: v.$tinta-media;
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.vista .numero {
+  border-color: v.$verde-borda;
+  background: v.$verde-suave;
+}
+
+.atual {
+  .numero {
+    border-color: v.$verde-borda;
+    background: v.$verde;
+    box-shadow: 1.5px 2px 0 v.$verde-borda;
+    color: v.$sobre-verde;
+  }
+
+  .rotulo {
+    color: v.$tinta;
+    font-weight: 700;
+  }
+}
+
+button:hover .numero {
+  background: v.$verde;
+}
+
+@container (max-width: 780px) {
+  li:not(.atual) .rotulo {
+    display: none;
+  }
+}

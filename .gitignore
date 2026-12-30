@@ -1,0 +1,75 @@
+# Dependências
+node_modules/
+.pnpm-store/
+
+# Compilação e cache
+dist/
+tmp/
+out-tsc/
+bazel-out/
+coverage/
+.angular/
+.sass-cache/
+.cache/
+__screenshots__/
+*.tsbuildinfo
+
+# Segredos
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+credentials*.json
+service-account*.json
+secrets.*
+.npmrc
+.netrc
+
+# Claude e outros assistentes de IA
+.claude/
+.claude.json
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+SKILL.md
+skills/
+.mcp.json
+.cursor/
+.cursorrules
+.aider*
+.github/copilot-instructions.md
+
+# Hospedagem
+.vercel/
+.netlify/
+.firebase/
+
+# Editores
+.vscode/
+.idea/
+.history/
+*.code-workspace
+*.sublime-workspace
+*.swp
+.project
+.classpath
+.settings/
+
+# Logs
+logs/
+*.log
+
+# Sistema
+.DS_Store
+Thumbs.db
+Desktop.ini

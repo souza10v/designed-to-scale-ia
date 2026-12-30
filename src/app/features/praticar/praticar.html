@@ -1,0 +1,35 @@
+<main class="pagina">
+  <p>Praticar</p>
+  <h1>Coloque em uso</h1>
+  <div class="abertura">
+    <p class="descricao">
+      Exercícios curtos sobre o que as lições ensinam, nos mesmos diagramas. O resultado fica salvo
+      neste navegador.
+    </p>
+    <span class="feitos">
+      <app-icone nome="certo" />
+      {{ resolvidos() }} de {{ exercicios().length }}
+    </span>
+  </div>
+
+  <div class="categoria">
+    <span class="selo"><app-icone nome="incidente" /></span>
+    <h2>Resolva o incidente</h2>
+    <p>Algo está dando errado. Escolha uma correção e veja o que ela faz com o sistema.</p>
+  </div>
+  <ul class="grade-cartoes">
+    @for (exercicio of exercicios(); track exercicio.dados.id) {
+      <li>
+        <a class="cartao cartao-link" [routerLink]="['/exercicios', exercicio.dados.id]">
+          <h3>{{ exercicio.dados.titulo }}</h3>
+          <p>{{ exercicio.dados.situacao[0] }}</p>
+          <span class="rodape">
+            {{ exercicio.licao }} · {{ exercicio.dados.nivel }} ·
+            {{ exercicio.resolvido ? 'Resolvido' : exercicio.dados.minutos + ' min' }}
+            <app-icone nome="avancar" />
+          </span>
+        </a>
+      </li>
+    }
+  </ul>
+</main>

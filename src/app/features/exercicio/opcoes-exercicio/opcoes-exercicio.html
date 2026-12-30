@@ -1,0 +1,24 @@
+@for (opcao of opcoes(); track opcao.id; let indice = $index) {
+  <button
+    type="button"
+    [class.certa]="escolhida() === opcao && opcao.certa"
+    [class.errada]="escolhida() === opcao && !opcao.certa"
+    [attr.aria-pressed]="escolhida() === opcao"
+    (click)="escolher.emit(opcao)"
+  >
+    <span class="letra">{{ letras[indice] }}</span>
+    <span class="texto">{{ opcao.texto }}</span>
+    @if (escolhida() === opcao) {
+      <app-icone [nome]="opcao.certa ? 'certo' : 'fechar'" />
+    }
+  </button>
+}
+
+<div aria-live="polite">
+  @if (escolhida(); as opcao) {
+    <div class="veredito" [class.certa]="opcao.certa" [class.errada]="!opcao.certa">
+      <h3><app-icone [nome]="opcao.certa ? 'certo' : 'fechar'" />{{ opcao.veredito }}</h3>
+      <p>{{ opcao.explicacao }}</p>
+    </div>
+  }
+</div>

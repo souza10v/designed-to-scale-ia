@@ -1,0 +1,30 @@
+<table>
+  <caption class="visualmente-oculto">
+    Posição e nota de cada candidato nas duas listas e no placar final
+  </caption>
+  <thead>
+    <tr>
+      <th scope="col">Lugar</th>
+      <th scope="col">Trecho</th>
+      <th scope="col">Palavras</th>
+      <th scope="col">Significado</th>
+      <th scope="col">Placar</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (linha of linhas(); track linha.id) {
+      <tr [class.enviado]="linha.enviado">
+        <td>{{ linha.lugar }}</td>
+        <th scope="row">
+          <span [class.necessario]="linha.necessario">{{ linha.rotulo }}</span>
+          <small>{{ linha.texto }}</small>
+        </th>
+        <td>{{ linha.palavras }}</td>
+        <td>{{ linha.significado }}</td>
+        <td>
+          <strong>{{ linha.total }}</strong>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
