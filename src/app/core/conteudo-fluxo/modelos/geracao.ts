@@ -72,7 +72,7 @@ export const GERACAO = montaLicao({
         'Memória|baixa|o',
       ],
       origem: ['Uma página|3|c|Pouco a reler.'],
-      destino: ['Token 1|2|c|Calcula.', 'Token 2|3|a|Recalcula.'],
+      destino: ['Token 1|2|c|Calcula.', 'Token 2|3|e|Recalcula.'],
     },
     {
       quando: {},
