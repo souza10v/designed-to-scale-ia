@@ -1,0 +1,32 @@
+<table class="tabela">
+  <caption>
+    {{
+      resultado().pergunta.texto
+    }}
+  </caption>
+  <thead>
+    <tr>
+      <th scope="col">Lugar</th>
+      <th scope="col">Trecho</th>
+      <th scope="col">Fala disso?</th>
+      <th scope="col">Responde?</th>
+      <th scope="col">Nota</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (linha of linhas(); track linha.id) {
+      <tr [class.enviado]="linha.enviado">
+        <td>{{ linha.lugares }}</td>
+        <th scope="row">
+          <span [class.necessario]="linha.necessario">{{ linha.rotulo }}</span>
+          <small>{{ linha.texto }}</small>
+        </th>
+        <td>{{ linha.assunto }}</td>
+        <td>{{ linha.resposta }}</td>
+        <td>
+          <strong>{{ linha.nota }}</strong>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

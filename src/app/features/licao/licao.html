@@ -50,6 +50,14 @@
               [(execucao)]="execucao"
             />
           }
+          @case ('reranking') {
+            <app-palco-reranking
+              [licao]="licao"
+              [numero]="numero()"
+              [(pausado)]="pausado"
+              [(execucao)]="execucao"
+            />
+          }
         }
         <app-linha-etapas
           class="cartao"

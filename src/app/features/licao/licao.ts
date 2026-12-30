@@ -21,6 +21,7 @@ import { LinhaEtapas } from './linha-etapas/linha-etapas';
 import { PalcoChunking } from './palco-chunking/palco-chunking';
 import { PalcoEmbeddings } from './palco-embeddings/palco-embeddings';
 import { PalcoHibrida } from './palco-hibrida/palco-hibrida';
+import { PalcoReranking } from './palco-reranking/palco-reranking';
 
 @Component({
   selector: 'app-licao',
@@ -35,6 +36,7 @@ import { PalcoHibrida } from './palco-hibrida/palco-hibrida';
     PalcoChunking,
     PalcoEmbeddings,
     PalcoHibrida,
+    PalcoReranking,
   ],
   templateUrl: './licao.html',
   styleUrl: './licao.scss',

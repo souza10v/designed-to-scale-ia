@@ -24,7 +24,7 @@ import {
 import { listaRegioes } from '../../../../core/simulador-embeddings';
 import { observaTelaEstreita } from '../../../../core/tela-estreita';
 import { CENA_MAPA_ESTREITA, CENA_MAPA_LARGA } from '../../palco-isometrico/cenas';
-import { EtiquetaIsometrica } from '../../palco-isometrico/etiqueta-isometrica/etiqueta-isometrica';
+import { EtiquetasAncoradas } from '../../palco-isometrico/etiquetas-ancoradas/etiquetas-ancoradas';
 import { distribuiEtiquetas } from '../../palco-isometrico/etiquetas';
 import { PalcoIsometrico } from '../../palco-isometrico/palco-isometrico';
 
@@ -48,7 +48,7 @@ const ALTURA_DO_PINO = 34;
 
 @Component({
   selector: 'app-mapa-vetores',
-  imports: [EtiquetaIsometrica, PalcoIsometrico],
+  imports: [EtiquetasAncoradas, PalcoIsometrico],
   templateUrl: './mapa-vetores.html',
   styleUrl: './mapa-vetores.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

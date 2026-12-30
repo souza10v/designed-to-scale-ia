@@ -1,0 +1,21 @@
+<app-moldura-laboratorio
+  nomeLeitura="Leitura"
+  [metricas]="metricas()"
+  [resposta]="resultado().resposta"
+  [legenda]="legenda()"
+  [(lendo)]="lendo"
+  [(pausado)]="pausado"
+  [(execucao)]="execucao"
+>
+  @if (lendo()) {
+    <app-leitura-pares leitura [resultado]="resultado()" />
+  } @else {
+    <app-duas-ordens
+      diagrama
+      [cenario]="cenario()"
+      [resultado]="resultado()"
+      [pausado]="pausado()"
+      [execucao]="execucao()"
+    />
+  }
+</app-moldura-laboratorio>

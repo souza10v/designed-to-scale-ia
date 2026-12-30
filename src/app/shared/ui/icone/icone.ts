@@ -28,6 +28,8 @@ export const DESENHOS = {
   desfazer: 'M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6',
   modelo: 'M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4',
   corte: 'M4 5h16M4 19h16M4 12h3M10 12h4M17 12h3',
+  reler:
+    'M3 12s3.500-6 9-6s9 6 9 6s-3.500 6-9 6s-9-6-9-6zM12 9.500a2.500 2.500 0 1 0 0 5a2.500 2.500 0 0 0 0-5',
   fusao: 'M5 4v3c0 4 7 4 7 8v5M19 4v3c0 4-7 4-7 8M9 17l3 3l3-3',
   vetor: 'M5 19V5M5 19h14M5 19L17 7M12 7h5v5',
   texto: 'M5 6h14M5 11h14M5 16h9',

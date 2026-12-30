@@ -60,7 +60,7 @@ export const CURSOS: Curso[] = [
         disponivel: true,
       },
       { id: 'busca-hibrida', titulo: 'Busca híbrida', disponivel: true },
-      { id: 'reranking', titulo: 'Reranking', disponivel: false },
+      { id: 'reranking', titulo: 'Reranking', disponivel: true },
       { id: 'citacoes-e-nao-sei', titulo: 'Citações e "não sei"', disponivel: false },
       { id: 'atualizacao-e-permissoes', titulo: 'Atualização e permissões', disponivel: false },
     ],

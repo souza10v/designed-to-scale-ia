@@ -1,5 +1,6 @@
 import { LICAO_CHUNKING } from './conteudo/licao-chunking';
 import { LICAO_EMBEDDINGS } from './conteudo/licao-embeddings';
+import { LICAO_RERANKING } from './conteudo/licao-reranking';
 import { listaMudancas } from './mudancas';
 
 describe('listaMudancas', () => {
@@ -12,6 +13,12 @@ describe('listaMudancas', () => {
       { tipo: 'troca', texto: 'Palavras 54 → 28' },
       { tipo: 'melhora', texto: 'Contexto útil 26% → 50%' },
     ]);
+  });
+
+  it('mostra só o lugar final do trecho certo no reranking', () => {
+    const textos = listaMudancas(LICAO_RERANKING, 3).map((mudanca) => mudanca.texto);
+
+    expect(textos).toContain('Lugar do certo 3º → 1º');
   });
 
   it('não compara etapas com perguntas diferentes', () => {

@@ -64,13 +64,6 @@
   </svg:g>
 
   <svg:g frente>
-    @for (etiqueta of etiquetas(); track etiqueta.id) {
-      <svg:g
-        app-etiqueta-isometrica
-        [centro]="etiqueta.centro"
-        [ancora]="etiqueta.ancora"
-        [linhas]="[etiqueta.texto]"
-      ></svg:g>
-    }
+    <svg:g app-etiquetas-ancoradas [etiquetas]="etiquetas()"></svg:g>
   </svg:g>
 </app-palco-isometrico>

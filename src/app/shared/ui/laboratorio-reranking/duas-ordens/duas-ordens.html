@@ -1,0 +1,26 @@
+<app-palco-isometrico
+  nomeColecao="Ordem da busca"
+  [nomeEntrada]="ligado() ? 'Reranker' : 'Desligado'"
+  [iconeEntrada]="ligado() ? 'reler' : 'fechar'"
+  [cena]="cena()"
+  [descricao]="descricao()"
+  [publico]="cenario().publico"
+  [pergunta]="resultado().pergunta.texto"
+  [resposta]="resultado().resposta"
+  [pausado]="pausado()"
+  [execucao]="execucao()"
+>
+  <svg:g fundo>
+    <svg:g app-prateleira [desenho]="ordemDaBusca()"></svg:g>
+    <svg:g app-prateleira [desenho]="ordemFinal()"></svg:g>
+  </svg:g>
+
+  <svg:g frente>
+    <svg:g
+      app-etiqueta-isometrica
+      [centro]="disposicao().nomeFinal"
+      [linhas]="['Ordem final']"
+    ></svg:g>
+    <svg:g app-etiquetas-ancoradas [etiquetas]="etiquetas()"></svg:g>
+  </svg:g>
+</app-palco-isometrico>

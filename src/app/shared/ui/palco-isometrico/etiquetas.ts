@@ -34,7 +34,7 @@ export function distribuiEtiquetas(
     }
     colocadas.push(etiqueta);
   }
-  return colocadas.reverse();
+  return colocadas;
 }
 
 function encosta(primeira: EtiquetaPosicionada, segunda: EtiquetaPosicionada): boolean {

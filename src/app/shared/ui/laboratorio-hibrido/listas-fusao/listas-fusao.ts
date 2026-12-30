@@ -1,12 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import {
-  Caixa,
-  Ponto,
-  desenhaCaixa,
-  desenhaLaje,
-  desloca,
-  ponto,
-} from '../../../../core/isometria';
+import { Ponto, ponto } from '../../../../core/isometria';
 import {
   CenarioVetorial,
   Colocacao,
@@ -16,16 +9,14 @@ import {
 import { observaTelaEstreita } from '../../../../core/tela-estreita';
 import { CENA_FUSAO_ESTREITA, CENA_FUSAO_LARGA } from '../../palco-isometrico/cenas';
 import { EtiquetaIsometrica } from '../../palco-isometrico/etiqueta-isometrica/etiqueta-isometrica';
-import { PedidoEtiqueta, distribuiEtiquetas } from '../../palco-isometrico/etiquetas';
+import { EtiquetasAncoradas } from '../../palco-isometrico/etiquetas-ancoradas/etiquetas-ancoradas';
+import { distribuiEtiquetas } from '../../palco-isometrico/etiquetas';
 import { PalcoIsometrico } from '../../palco-isometrico/palco-isometrico';
-
-interface Coluna extends Caixa {
-  id: string;
-  posicao: number;
-  classe: string;
-  numero: string;
-  etiqueta: PedidoEtiqueta | null;
-}
+import { Prateleira } from '../../palco-isometrico/prateleira/prateleira';
+import {
+  ItemPrateleira,
+  desenhaPrateleira,
+} from '../../palco-isometrico/prateleira/prateleira-desenho';
 
 interface Medidas {
   palavras: Ponto;
@@ -42,9 +33,6 @@ interface ItemDaLista {
 }
 
 const COLUNAS = 6;
-const ALTURA_MINIMA = 6;
-const ALTURA_MAXIMA = 44;
-const VAO = 0.94;
 
 const MEDIDAS_LARGAS: Medidas = {
   palavras: ponto(265, 205),
@@ -65,7 +53,7 @@ const MEDIDAS_ESTREITAS: Medidas = {
 
 @Component({
   selector: 'app-listas-fusao',
-  imports: [EtiquetaIsometrica, PalcoIsometrico],
+  imports: [EtiquetaIsometrica, EtiquetasAncoradas, PalcoIsometrico, Prateleira],
   templateUrl: './listas-fusao.html',
   styleUrl: './listas-fusao.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -90,9 +78,7 @@ export class ListasFusao {
   ]);
   protected readonly etiquetas = computed(() =>
     distribuiEtiquetas(
-      this.listas()
-        .flatMap((lista) => lista.colunas)
-        .flatMap((coluna) => coluna.etiqueta ?? []),
+      this.listas().flatMap((lista) => lista.desenho.etiquetas),
       this.cena().largura,
     ),
   );
@@ -107,59 +93,30 @@ export class ListasFusao {
       .sort((primeiro, segundo) => primeiro.colocacao.posicao - segundo.colocacao.posicao);
     const maior = Math.max(1, ...itens.map((item) => item.colocacao.nota));
 
+    const { passo, largura } = this.medidas();
+    const colunas = itens.map((item) => this.montaItem(nome, item, maior));
     return {
       nome,
-      laje: this.desenhaBase(canto),
-      colunas: itens.map((item) => this.desenhaColuna(nome, canto, item, maior)),
+      desenho: desenhaPrateleira({ canto, passo, largura, vagas: COLUNAS }, colunas),
     };
   }
 
-  private desenhaBase(canto: Ponto) {
-    const { passo, largura } = this.medidas();
-    const fim = desloca(canto, passo.horizontal * COLUNAS, passo.vertical * COLUNAS);
-    const cantos = [
-      desloca(canto, -12, 0),
-      desloca(canto, largura.horizontal, largura.vertical - 6),
-      desloca(fim, largura.horizontal + 12, largura.vertical),
-      desloca(fim, 0, 6),
-    ];
-    return desenhaLaje(cantos, 8, 10);
-  }
-
-  private desenhaColuna(
+  private montaItem(
     nome: string,
-    canto: Ponto,
     { fundido, colocacao }: ItemDaLista,
     maior: number,
-  ): Coluna {
-    const { passo, largura } = this.medidas();
-    const avanco = colocacao.posicao - 1;
-    const inicio = desloca(canto, passo.horizontal * avanco, passo.vertical * avanco);
-    const altura = ALTURA_MINIMA + (Math.max(0, colocacao.nota) / maior) * ALTURA_MAXIMA;
-    const meio = desloca(
-      inicio,
-      (passo.horizontal + largura.horizontal) / 2,
-      (passo.vertical + largura.vertical) / 2 - altura,
-    );
-    const destacada = fundido.enviado || fundido.necessario;
-
+  ): ItemPrateleira {
+    const destacado = fundido.enviado || fundido.necessario;
     return {
-      ...desenhaCaixa(inicio, ponto(passo.horizontal * VAO, passo.vertical * VAO), largura, altura),
       id: `${nome}-${fundido.trecho.id}`,
-      posicao: colocacao.posicao,
-      classe: `coluna ${this.escolheClasse(fundido, colocacao)}`,
-      numero: `translate(${meio.horizontal} ${meio.vertical + 4})`,
-      etiqueta: destacada
-        ? {
-            id: `${nome}-${fundido.trecho.id}`,
-            texto: `${fundido.trecho.rotulo} ${colocacao.posicao}º`,
-            ancora: desloca(meio, 10, -6),
-          }
-        : null,
+      vaga: colocacao.posicao - 1,
+      nivel: colocacao.nota / maior,
+      classe: this.escolheClasse(fundido, colocacao),
+      etiqueta: destacado ? `${fundido.trecho.rotulo} ${colocacao.posicao}º` : null,
     };
   }
 
-  private escolheClasse(fundido: TrechoFundido, colocacao: Colocacao): string {
+  private escolheClasse(fundido: TrechoFundido, colocacao: Colocacao): ItemPrateleira['classe'] {
     if (!colocacao.candidato) {
       return fundido.necessario ? 'faltou fora' : 'fora';
     }

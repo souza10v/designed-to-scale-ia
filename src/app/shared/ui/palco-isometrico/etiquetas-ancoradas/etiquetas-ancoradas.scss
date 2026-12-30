@@ -1,0 +1,6 @@
+@use 'variaveis' as v;
+
+line {
+  stroke: v.$contorno;
+  stroke-width: 1.1;
+}

@@ -15,6 +15,7 @@ npx ng build
 - `src/app/core/simulador-chunking.ts`: divide o documento, faz a busca e escolhe a resposta
 - `src/app/core/simulador-embeddings.ts`: compara vetores, aplica filtro, nota mínima e índice
 - `src/app/core/simulador-hibrido.ts`: funde a busca por palavras com a busca por significado
+- `src/app/core/simulador-reranking.ts`: relê os candidatos da busca híbrida e refaz a ordem
 - `src/app/shared/ui/palco-isometrico/`: cenário comum a todos os diagramas
 - `src/app/shared/ui/laboratorio-*/`: diagrama de cada assunto, usado pela lição e pelo exercício
 
@@ -28,7 +29,7 @@ Um assunto novo precisa de simulador, laboratório e controles próprios, além 
 `licao.html` e em `exercicio.html`.
 
 Os vetores de `cenario-manual.ts` foram escolhidos à mão para fins didáticos. Eles não saíram de um
-modelo de embedding.
+modelo de embedding. As leituras do reranker, no mesmo arquivo, também foram escritas à mão.
 
 ## Crédito
 

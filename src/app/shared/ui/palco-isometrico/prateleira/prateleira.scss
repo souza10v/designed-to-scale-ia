@@ -1,0 +1,64 @@
+@use 'variaveis' as v;
+
+.laje {
+  fill: v.$claro;
+  stroke: v.$contorno;
+  stroke-width: 1.4;
+}
+
+.laje-sombra {
+  fill: v.$linha;
+  stroke: v.$contorno;
+  stroke-width: 1.4;
+  filter: drop-shadow(0 7px 7px rgb(60 40 20 / 18%));
+}
+
+.coluna {
+  --tampa: #dfebf7;
+  --frente: #b8d1ea;
+  --lado: #a5c4e2;
+  stroke: #1d1b18;
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+
+.enviado {
+  --tampa: #fbdcc3;
+  --frente: #f4bb91;
+  --lado: #e9a97c;
+}
+
+.certo {
+  --tampa: #d6eac0;
+  --frente: #b5d694;
+  --lado: #a0c67c;
+}
+
+.faltou {
+  --tampa: #fff0b8;
+  --frente: #ffe27a;
+  --lado: #edcb55;
+}
+
+.fora {
+  opacity: 0.3;
+}
+
+.tampa {
+  fill: var(--tampa);
+}
+
+.frente {
+  fill: var(--frente);
+}
+
+.lado {
+  fill: var(--lado);
+}
+
+.coluna text {
+  fill: #1d1b18;
+  stroke: none;
+  font: 700 12px v.$fonte;
+  text-anchor: middle;
+}

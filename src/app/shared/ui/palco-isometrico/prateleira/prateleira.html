@@ -1,0 +1,10 @@
+<svg:path class="laje-sombra" [attr.d]="desenho().laje.sombra" />
+<svg:path class="laje" [attr.d]="desenho().laje.tampa" />
+@for (coluna of desenho().colunas; track coluna.id) {
+  <svg:g [attr.class]="coluna.classe">
+    <svg:path class="frente" [attr.d]="coluna.frente" />
+    <svg:path class="lado" [attr.d]="coluna.lado" />
+    <svg:path class="tampa" [attr.d]="coluna.tampa" />
+    <svg:text [attr.transform]="coluna.posicaoDoNumero">{{ coluna.numero }}</svg:text>
+  </svg:g>
+}

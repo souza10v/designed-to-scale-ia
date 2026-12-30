@@ -35,6 +35,13 @@
           [configuracao]="configuracaoAtual(exercicio)"
         />
       }
+      @case ('reranking') {
+        <app-laboratorio-reranking
+          class="cartao"
+          [cenario]="exercicio.cenario"
+          [configuracao]="configuracaoAtual(exercicio)"
+        />
+      }
     }
 
     <section class="cartao questao">

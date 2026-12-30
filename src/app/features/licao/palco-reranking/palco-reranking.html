@@ -1,0 +1,13 @@
+<app-laboratorio-reranking
+  class="cartao"
+  [cenario]="licao().cenario"
+  [configuracao]="configuracao()"
+  [(pausado)]="pausado"
+  [(execucao)]="execucao"
+/>
+<app-controles-reranking
+  class="cartao"
+  [(configuracao)]="configuracao"
+  [alterada]="alterada()"
+  (restaurar)="restaura()"
+/>

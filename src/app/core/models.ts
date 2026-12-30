@@ -123,7 +123,8 @@ export interface Licao<Assunto, Cenario, Configuracao> {
 export type LicaoChunking = Licao<'chunking', CenarioRag, ConfiguracaoChunking>;
 export type LicaoEmbeddings = Licao<'embeddings', CenarioVetorial, ConfiguracaoVetorial>;
 export type LicaoHibrida = Licao<'hibrida', CenarioVetorial, ConfiguracaoHibrida>;
-export type LicaoCompleta = LicaoChunking | LicaoEmbeddings | LicaoHibrida;
+export type LicaoReranking = Licao<'reranking', CenarioVetorial, ConfiguracaoReranking>;
+export type LicaoCompleta = LicaoChunking | LicaoEmbeddings | LicaoHibrida | LicaoReranking;
 
 export interface OpcaoBase {
   id: string;
@@ -154,7 +155,9 @@ export interface ExercicioDe<Assunto, Cenario, Configuracao> {
 export type ExercicioChunking = ExercicioDe<'chunking', CenarioRag, ConfiguracaoChunking>;
 export type ExercicioEmbeddings = ExercicioDe<'embeddings', CenarioVetorial, ConfiguracaoVetorial>;
 export type ExercicioHibrido = ExercicioDe<'hibrida', CenarioVetorial, ConfiguracaoHibrida>;
-export type Exercicio = ExercicioChunking | ExercicioEmbeddings | ExercicioHibrido;
+export type ExercicioReranking = ExercicioDe<'reranking', CenarioVetorial, ConfiguracaoReranking>;
+export type Exercicio =
+  ExercicioChunking | ExercicioEmbeddings | ExercicioHibrido | ExercicioReranking;
 
 export interface LicaoResumo {
   id: string;
@@ -178,6 +181,7 @@ export interface Metrica {
   icone: IconeMetrica;
   nome: string;
   valor: string;
+  valorCurto?: string;
   quantidade: number;
   tom: 'neutro' | 'ok' | 'aviso' | 'erro';
 }
@@ -219,6 +223,11 @@ export interface TrechoVetorial {
   vetor: number[];
 }
 
+export interface LeituraDoPar {
+  assunto: number;
+  resposta: number;
+}
+
 export interface PerguntaVetorial {
   id: string;
   texto: string;
@@ -226,6 +235,7 @@ export interface PerguntaVetorial {
   necessarios: string[];
   respostas: RespostaPossivel[];
   semTrechos: RespostaPossivel;
+  leituras?: Record<string, LeituraDoPar>;
 }
 
 export interface CenarioVetorial {
@@ -298,5 +308,35 @@ export interface ResultadoHibrido {
   enviados: TrechoFundido[];
   candidatos: number;
   posicaoDoCerto: number | null;
+  resposta: RespostaPossivel;
+}
+
+export interface ConfiguracaoReranking {
+  pergunta: string;
+  reranker: 'desligado' | 'ligado';
+  candidatos: number;
+  quantidade: number;
+  notaMinima: number;
+}
+
+export interface TrechoRelido {
+  trecho: TrechoVetorial;
+  lugarNaBusca: number;
+  forcaNaBusca: number;
+  candidato: boolean;
+  leitura: LeituraDoPar;
+  nota: number;
+  lugarFinal: number | null;
+  enviado: boolean;
+  necessario: boolean;
+}
+
+export interface ResultadoReranking {
+  pergunta: PerguntaVetorial;
+  naBusca: TrechoRelido[];
+  naOrdemFinal: TrechoRelido[];
+  enviados: TrechoRelido[];
+  leituras: number;
+  certo: TrechoRelido | null;
   resposta: RespostaPossivel;
 }

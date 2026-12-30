@@ -4,8 +4,10 @@ import { EXERCICIO_PLANO_ERRADO } from './conteudo/exercicio-plano-errado';
 import { EXERCICIO_TROCA_DE_MODELO } from './conteudo/exercicio-troca-de-modelo';
 import { EXERCICIO_FUSAO_DESIGUAL } from './conteudo/exercicio-fusao-desigual';
 import { LICAO_BUSCA_HIBRIDA } from './conteudo/licao-busca-hibrida';
+import { EXERCICIO_RERANKER_SEM_ESCOLHA } from './conteudo/exercicio-reranker-sem-escolha';
 import { LICAO_CHUNKING } from './conteudo/licao-chunking';
 import { LICAO_EMBEDDINGS } from './conteudo/licao-embeddings';
+import { LICAO_RERANKING } from './conteudo/licao-reranking';
 import { Curso, Exercicio, ItemBusca, LicaoCompleta, LicaoResumo } from './models';
 
 @Injectable({ providedIn: 'root' })
@@ -14,11 +16,13 @@ export class Catalogo {
     LICAO_CHUNKING,
     LICAO_EMBEDDINGS,
     LICAO_BUSCA_HIBRIDA,
+    LICAO_RERANKING,
   ];
   readonly exercicios: readonly Exercicio[] = [
     EXERCICIO_PLANO_ERRADO,
     EXERCICIO_TROCA_DE_MODELO,
     EXERCICIO_FUSAO_DESIGUAL,
+    EXERCICIO_RERANKER_SEM_ESCOLHA,
   ];
 
   readonly cursos: readonly Curso[] = CURSOS;

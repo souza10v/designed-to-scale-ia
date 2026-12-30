@@ -1,10 +1,12 @@
 import { montaMetricasVetoriais } from './metricas-embeddings';
 import { montaMetricasHibridas } from './metricas-hibrida';
 import { montaMetricas } from './metricas-rag';
+import { montaMetricasReranking } from './metricas-reranking';
 import { LicaoCompleta, Metrica, Mudanca } from './models';
 import { simulaRag } from './simulador-chunking';
 import { simulaBuscaVetorial } from './simulador-embeddings';
 import { simulaBuscaHibrida } from './simulador-hibrido';
+import { simulaReranking } from './simulador-reranking';
 
 interface Medicao {
   pergunta: string;
@@ -46,19 +48,28 @@ function medeEtapa(licao: LicaoCompleta, indice: number): Medicao {
         metricas: montaMetricasHibridas(simulaBuscaHibrida(licao.cenario, configuracao)),
       };
     }
+    case 'reranking': {
+      const { configuracao } = licao.etapas[indice];
+      return {
+        pergunta: configuracao.pergunta,
+        metricas: montaMetricasReranking(simulaReranking(licao.cenario, configuracao)),
+      };
+    }
   }
 }
 
 function comparaMetricas(antes: Metrica[], depois: Metrica[]): Mudanca[] {
   return depois.flatMap((metrica, indice) => {
     const anterior = antes[indice];
-    if (anterior.valor === metrica.valor) {
+    const valorAnterior = anterior.valorCurto ?? anterior.valor;
+    const valorAtual = metrica.valorCurto ?? metrica.valor;
+    if (valorAnterior === valorAtual) {
       return [];
     }
     return [
       {
         tipo: escolheTipo(anterior, metrica),
-        texto: `${metrica.nome} ${anterior.valor} → ${metrica.valor}`,
+        texto: `${metrica.nome} ${valorAnterior} → ${valorAtual}`,
       },
     ];
   });

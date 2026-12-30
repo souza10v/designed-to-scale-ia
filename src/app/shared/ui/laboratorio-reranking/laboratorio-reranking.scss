@@ -1,0 +1,17 @@
+@use 'variaveis' as v;
+
+:host {
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+  background: v.$palco;
+}
+
+app-moldura-laboratorio {
+  flex: 1;
+  min-width: 0;
+}
+
+[diagrama] {
+  flex: 1;
+}

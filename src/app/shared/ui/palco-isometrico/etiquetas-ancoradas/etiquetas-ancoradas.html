@@ -1,0 +1,11 @@
+@for (etiqueta of etiquetas(); track etiqueta.id) {
+  <svg:line
+    [attr.x1]="etiqueta.ancora.horizontal"
+    [attr.y1]="etiqueta.ancora.vertical"
+    [attr.x2]="etiqueta.centro.horizontal"
+    [attr.y2]="etiqueta.centro.vertical"
+  />
+}
+@for (etiqueta of etiquetas(); track etiqueta.id) {
+  <svg:g app-etiqueta-isometrica [centro]="etiqueta.centro" [linhas]="[etiqueta.texto]"></svg:g>
+}

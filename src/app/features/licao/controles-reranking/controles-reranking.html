@@ -1,0 +1,31 @@
+<app-seletor-opcoes
+  rotulo="Reranker"
+  [opcoes]="estados"
+  [valor]="configuracao().reranker"
+  (valorChange)="muda({ reranker: $event })"
+/>
+<app-controle-faixa
+  rotulo="Candidatos"
+  [minimo]="1"
+  [maximo]="8"
+  [valor]="configuracao().candidatos"
+  (valorChange)="muda({ candidatos: $event })"
+/>
+<app-controle-faixa
+  rotulo="Enviados"
+  [minimo]="1"
+  [maximo]="5"
+  [valor]="configuracao().quantidade"
+  (valorChange)="muda({ quantidade: $event })"
+/>
+<app-controle-faixa
+  rotulo="Mínima"
+  [maximo]="0.9"
+  [passo]="0.1"
+  [desativado]="desligado()"
+  [valor]="configuracao().notaMinima"
+  (valorChange)="muda({ notaMinima: $event })"
+/>
+<button class="restaurar" type="button" [disabled]="!alterada()" (click)="restaurar.emit()">
+  Restaurar
+</button>

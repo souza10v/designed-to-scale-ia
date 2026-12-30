@@ -1,11 +1,3 @@
-@if (ancora(); as ancora) {
-  <svg:line
-    [attr.x1]="ancora.horizontal"
-    [attr.y1]="ancora.vertical"
-    [attr.x2]="centro().horizontal"
-    [attr.y2]="centro().vertical"
-  />
-}
 <svg:rect
   [attr.x]="centro().horizontal - largura() / 2"
   [attr.y]="centro().vertical - altura() / 2"

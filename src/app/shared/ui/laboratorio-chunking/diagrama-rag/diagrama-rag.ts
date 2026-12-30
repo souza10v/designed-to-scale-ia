@@ -11,7 +11,7 @@ import { escolheTom } from '../../../../core/metricas-rag';
 import { CenarioRag, Medidor, Pedaco, ResultadoRag } from '../../../../core/models';
 import { observaTelaEstreita } from '../../../../core/tela-estreita';
 import { CENA_FITA_ESTREITA, CENA_FITA_LARGA } from '../../palco-isometrico/cenas';
-import { EtiquetaIsometrica } from '../../palco-isometrico/etiqueta-isometrica/etiqueta-isometrica';
+import { EtiquetasAncoradas } from '../../palco-isometrico/etiquetas-ancoradas/etiquetas-ancoradas';
 import { distribuiEtiquetas } from '../../palco-isometrico/etiquetas';
 import { PalcoIsometrico } from '../../palco-isometrico/palco-isometrico';
 
@@ -40,7 +40,7 @@ const MENOR_VAO_COM_NUMERO = 15;
 
 @Component({
   selector: 'app-diagrama-rag',
-  imports: [EtiquetaIsometrica, PalcoIsometrico],
+  imports: [EtiquetasAncoradas, PalcoIsometrico],
   templateUrl: './diagrama-rag.html',
   styleUrl: './diagrama-rag.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

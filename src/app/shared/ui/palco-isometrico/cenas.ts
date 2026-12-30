@@ -101,3 +101,27 @@ export const CENA_FUSAO_ESTREITA: Cena = {
     { nome: 'pergunta', pontos: [ponto(250, 224), ponto(250, 326), ponto(170, 366)] },
   ],
 };
+
+export const CENA_RERANKING_LARGA: Cena = {
+  ...CENA_FITA_LARGA,
+  busca: ponto(470, 110),
+  pergunta: ponto(132, 268),
+  nomeColecao: ponto(470, 318),
+  caminhoPergunta: [ponto(180, 370), ponto(368, 276)],
+  caminhoBusca: [ponto(304, 189), ponto(411, 135)],
+  caminhoPedacos: [ponto(655, 266), ponto(655, 331)],
+  caminhosExtras: [{ nome: 'pedaco', pontos: [ponto(499, 150), ponto(553, 177)] }],
+};
+
+export const CENA_RERANKING_ESTREITA: Cena = {
+  ...CENA_FITA_ESTREITA,
+  altura: 566,
+  busca: ponto(88, 346),
+  modelo: ponto(110, 500),
+  pergunta: ponto(190, 26),
+  nomeColecao: ponto(306, 152),
+  caminhoPergunta: [ponto(150, 48), ponto(150, 112)],
+  caminhoBusca: [ponto(88, 196), ponto(88, 290)],
+  caminhoPedacos: [ponto(250, 398), ponto(250, 500), ponto(170, 500)],
+  caminhosExtras: [{ nome: 'pedaco', pontos: [ponto(147, 326), ponto(190, 340)] }],
+};
