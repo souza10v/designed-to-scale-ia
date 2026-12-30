@@ -1,0 +1,216 @@
+import { montaLicao } from '../monta';
+
+export const TOKENS = montaLicao({
+  id: 'tokens-e-custo',
+  resumo: 'Como o texto é contado e por que isso decide a fatura.',
+  minutos: 9,
+  nivel: 'Iniciante',
+  publico: 'clientes',
+  pergunta: 'Quanto custa responder mil e-mails?',
+  entrada: ['Contar', 'corte'],
+  saida: ['Fatura', 'resumo'],
+  origem: 'Texto enviado',
+  destino: 'Cobrança',
+  controles: [
+    [
+      'historico',
+      'Histórico',
+      [
+        ['tudo', 'Conversa inteira'],
+        ['resumo', 'Resumo'],
+      ],
+    ],
+    [
+      'resposta',
+      'Resposta',
+      [
+        ['longa', 'Longa'],
+        ['curta', 'Curta'],
+      ],
+    ],
+  ],
+  estados: [
+    {
+      quando: { historico: 'tudo', resposta: 'longa' },
+      resposta:
+        'x|Fatura alta|Por mil e-mails, 9 milhões de tokens de entrada e 1 milhão de saída.',
+      metricas: [
+        'Entrada|9.000|e',
+        'Saída|1.000|e',
+        'Custo relativo|12x|e',
+        'Informação|completa|o',
+      ],
+      origem: [
+        'Instrução|3|c|Cerca de 500 tokens fixos.',
+        'Histórico|10|x*|Toda a troca anterior, 8.000 tokens.',
+        'E-mail|3|e|500 tokens.',
+      ],
+      destino: [
+        'Entrada|9|x*|Domina o volume.',
+        'Saída|7|x*|Cada token de saída costuma custar mais que o de entrada.',
+      ],
+    },
+    {
+      quando: { historico: 'resumo', resposta: 'longa' },
+      resposta: 'a|Ainda cara|A entrada caiu, mas a resposta longa continua pesando.',
+      metricas: [
+        'Entrada|1.800|o',
+        'Saída|1.000|e',
+        'Custo relativo|5x|a',
+        'Informação|suficiente|o',
+      ],
+      origem: [
+        'Instrução|3|c|Fixa.',
+        'Resumo|4|e*|Pontos principais em 800 tokens.',
+        'E-mail|3|e|500 tokens.',
+      ],
+      destino: ['Entrada|4|e|Bem menor.', 'Saída|7|x*|Agora é a maior parte da conta.'],
+    },
+    {
+      quando: { historico: 'tudo', resposta: 'curta' },
+      resposta: 'a|Entrada pesada|A resposta encurtou, mas o histórico ainda domina.',
+      metricas: ['Entrada|9.000|e', 'Saída|150|o', 'Custo relativo|6x|a', 'Informação|completa|o'],
+      origem: [
+        'Instrução|3|c|Fixa.',
+        'Histórico|10|x*|8.000 tokens reenviados.',
+        'E-mail|3|e|500 tokens.',
+      ],
+      destino: ['Entrada|9|x*|Continua grande.', 'Saída|2|e|Pequena.'],
+    },
+    {
+      quando: {},
+      resposta: 'v|Conta enxuta|Entrada de 1.800 e saída de 150 tokens por e-mail.',
+      metricas: [
+        'Entrada|1.800|o',
+        'Saída|150|o',
+        'Custo relativo|1x|o',
+        'Informação|suficiente|o',
+      ],
+      origem: [
+        'Instrução|3|c|Fixa.',
+        'Resumo|4|v*|Só o que importa do histórico.',
+        'E-mail|3|e|500 tokens.',
+      ],
+      destino: ['Entrada|4|v*|Um quinto da anterior.', 'Saída|2|v*|Direta ao ponto.'],
+    },
+  ],
+  objetivos: [
+    ['O que é um token', 1],
+    ['Entrada e saída custam diferente', 3],
+    ['Como o histórico encarece', 4],
+    ['Como estimar antes de lançar', 7],
+  ],
+  etapas: [
+    [
+      'Token',
+      'conceito',
+      'Nem palavra, nem letra',
+      'Um token é um pedaço frequente de texto. Palavras comuns viram um, as raras viram vários.',
+      'A proporção muda com o idioma e com o modelo: o português costuma gastar mais que o inglês.',
+      'Meça com o contador do provedor, não conte palavras.',
+      { historico: 'tudo', resposta: 'longa' },
+    ],
+    [
+      'Duas contas',
+      'conceito',
+      'Entrada e saída',
+      'Você paga pelo que envia e pelo que o modelo gera, com preços diferentes.',
+      'A saída costuma ser várias vezes mais cara por token.',
+      'Separe as duas parcelas antes de otimizar.',
+      { historico: 'tudo', resposta: 'longa' },
+    ],
+    [
+      'Saída',
+      'tecnica',
+      'Pedir respostas menores',
+      'Definir o formato e o tamanho esperado corta tokens caros.',
+      'Um limite de saída protege contra respostas sem fim.',
+      'Resposta curta costuma ser melhor para quem lê e para a conta.',
+      { historico: 'tudo', resposta: 'curta' },
+    ],
+    [
+      'Histórico',
+      'problema',
+      'A conversa que engorda',
+      'Cada mensagem reenvia as anteriores. Na décima, você paga as nove primeiras de novo.',
+      'O custo cresce muito mais rápido que o número de mensagens.',
+      'Histórico ilimitado é uma fatura ilimitada.',
+      { historico: 'tudo', resposta: 'curta' },
+    ],
+    [
+      'Resumir',
+      'tecnica',
+      'Guardar o essencial',
+      'Resuma as mensagens antigas e mantenha só as recentes por inteiro.',
+      'Perde-se detalhe, então guarde os fatos importantes em campos próprios.',
+      'Contexto é orçamento: gaste com o que muda a resposta.',
+      { historico: 'resumo', resposta: 'curta' },
+    ],
+    [
+      'Cache',
+      'conceito',
+      'A parte que se repete',
+      'Alguns provedores cobram menos por um trecho inicial idêntico entre chamadas.',
+      'Coloque instruções e documentos fixos no começo para aproveitar.',
+      'O que é fixo vai primeiro, o que varia vai por último.',
+      { historico: 'resumo', resposta: 'curta' },
+    ],
+    [
+      'Estimar',
+      'caso',
+      'Caso: a conta antes do lançamento',
+      'Uma equipe mediu 100 e-mails reais, contou os tokens e multiplicou pelo volume do mês.',
+      'O número saiu alto e eles encurtaram o histórico antes de lançar.',
+      'Estime com dados reais e refaça a conta quando o uso mudar.',
+      { historico: 'resumo', resposta: 'curta' },
+      {
+        exemplo: {
+          nome: 'custo.ts',
+          codigo:
+            'const custo =\n  (tokensDeEntrada * precoDeEntrada + tokensDeSaida * precoDeSaida) /\n  1_000_000;',
+        },
+      },
+    ],
+    [
+      'Resumo',
+      'resumo',
+      'Onde economizar',
+      'Primeiro a saída, depois o histórico, depois o cache e por fim o modelo.',
+      'Sempre confira se a qualidade continuou.',
+      'Economia que piora a resposta sai cara.',
+      { historico: 'resumo', resposta: 'curta' },
+    ],
+  ],
+  exercicio: {
+    titulo: 'A fatura triplicou',
+    situacao: [
+      'O volume de clientes não mudou, mas a fatura triplicou depois que as conversas ficaram longas.',
+      'As respostas já são curtas.',
+    ],
+    pergunta: 'O que você faz?',
+    inicial: { historico: 'tudo', resposta: 'curta' },
+    opcoes: [
+      [
+        'Resumir o histórico antigo',
+        true,
+        'A entrada volta ao normal',
+        'O que engordava era o reenvio da conversa inteira.',
+        { historico: 'resumo', resposta: 'curta' },
+      ],
+      [
+        'Pedir respostas ainda mais curtas',
+        false,
+        'A saída já era pequena',
+        'Quase todo o custo está na entrada.',
+        { historico: 'tudo', resposta: 'curta' },
+      ],
+      [
+        'Alongar as respostas para resolver de uma vez',
+        false,
+        'Fica mais caro',
+        'A saída é a parcela mais cara por token.',
+        { historico: 'tudo', resposta: 'longa' },
+      ],
+    ],
+  },
+});
