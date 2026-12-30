@@ -6,4 +6,5 @@ export const CARREGADORES: Record<string, () => Promise<ConteudoFluxo[]>> = {
   modelos: () => import('./modelos').then((modulo) => modulo.CONTEUDOS),
   agentes: () => import('./agentes').then((modulo) => modulo.CONTEUDOS),
   avaliacao: () => import('./avaliacao').then((modulo) => modulo.CONTEUDOS),
+  producao: () => import('./producao').then((modulo) => modulo.CONTEUDOS),
 };
