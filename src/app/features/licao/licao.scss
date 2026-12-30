@@ -39,7 +39,8 @@
 
 .trilha {
   display: flex;
-  gap: 8px;
+  flex-wrap: wrap;
+  column-gap: 8px;
   color: v.$tinta-media;
   font-size: 12.5px;
   font-weight: 500;
