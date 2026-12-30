@@ -23,6 +23,8 @@ export class PalcoIsometrico {
   readonly pergunta = input.required<string>();
   readonly nomeEntrada = input.required<string>();
   readonly iconeEntrada = input.required<NomeIcone>();
+  readonly nomeSaida = input('Modelo');
+  readonly iconeSaida = input<NomeIcone>('modelo');
   readonly nomeColecao = input.required<string>();
   readonly resposta = input.required<RespostaPossivel>();
   readonly medidor = input<Medidor | null>(null);

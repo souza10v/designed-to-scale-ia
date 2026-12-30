@@ -5,7 +5,7 @@ import { PainelMetricas } from '../painel-metricas/painel-metricas';
 import { RespostaModelo } from '../resposta-modelo/resposta-modelo';
 
 export interface ItemLegenda {
-  cor: 'azul' | 'laranja' | 'verde' | 'violeta' | 'amarelo' | 'cinza' | 'sublinhado';
+  cor: 'azul' | 'laranja' | 'verde' | 'violeta' | 'amarelo' | 'cinza' | 'sublinhado' | 'vermelho';
   texto: string;
 }
 

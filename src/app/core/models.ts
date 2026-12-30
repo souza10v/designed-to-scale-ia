@@ -124,7 +124,9 @@ export type LicaoChunking = Licao<'chunking', CenarioRag, ConfiguracaoChunking>;
 export type LicaoEmbeddings = Licao<'embeddings', CenarioVetorial, ConfiguracaoVetorial>;
 export type LicaoHibrida = Licao<'hibrida', CenarioVetorial, ConfiguracaoHibrida>;
 export type LicaoReranking = Licao<'reranking', CenarioVetorial, ConfiguracaoReranking>;
-export type LicaoCompleta = LicaoChunking | LicaoEmbeddings | LicaoHibrida | LicaoReranking;
+export type LicaoCitacoes = Licao<'citacoes', CenarioCitacoes, ConfiguracaoCitacoes>;
+export type LicaoCompleta =
+  LicaoChunking | LicaoEmbeddings | LicaoHibrida | LicaoReranking | LicaoCitacoes;
 
 export interface OpcaoBase {
   id: string;
@@ -156,8 +158,13 @@ export type ExercicioChunking = ExercicioDe<'chunking', CenarioRag, Configuracao
 export type ExercicioEmbeddings = ExercicioDe<'embeddings', CenarioVetorial, ConfiguracaoVetorial>;
 export type ExercicioHibrido = ExercicioDe<'hibrida', CenarioVetorial, ConfiguracaoHibrida>;
 export type ExercicioReranking = ExercicioDe<'reranking', CenarioVetorial, ConfiguracaoReranking>;
+export type ExercicioCitacoes = ExercicioDe<'citacoes', CenarioCitacoes, ConfiguracaoCitacoes>;
 export type Exercicio =
-  ExercicioChunking | ExercicioEmbeddings | ExercicioHibrido | ExercicioReranking;
+  | ExercicioChunking
+  | ExercicioEmbeddings
+  | ExercicioHibrido
+  | ExercicioReranking
+  | ExercicioCitacoes;
 
 export interface LicaoResumo {
   id: string;
@@ -338,5 +345,63 @@ export interface ResultadoReranking {
   enviados: TrechoRelido[];
   leituras: number;
   certo: TrechoRelido | null;
+  resposta: RespostaPossivel;
+}
+
+export type Instrucao = 'livre' | 'citar' | 'recusar';
+
+export type Conferencia = 'nenhuma' | 'citacao' | 'sentido';
+
+export interface FraseDoModelo {
+  id: string;
+  rotulo: string;
+  texto: string;
+  fonte: string;
+  citacao: string;
+  sustentada: boolean;
+  verdadeira: boolean;
+  chute: boolean;
+  refeita?: string;
+}
+
+export interface PerguntaCitada {
+  id: string;
+  texto: string;
+  enviados: string[];
+  frases: FraseDoModelo[];
+  lacuna: string | null;
+  semFrases: string;
+  temResposta: boolean;
+}
+
+export interface CenarioCitacoes {
+  documento: string;
+  publico: string;
+  trechos: TrechoVetorial[];
+  perguntas: PerguntaCitada[];
+}
+
+export interface ConfiguracaoCitacoes {
+  pergunta: string;
+  instrucao: Instrucao;
+  conferencia: Conferencia;
+}
+
+export interface FraseConferida {
+  frase: FraseDoModelo;
+  texto: string;
+  numeroDaFonte: number;
+  trechoDaFonte: TrechoVetorial;
+  citacaoExiste: boolean;
+  barrada: boolean;
+  mostrada: boolean;
+  verdadeira: boolean;
+}
+
+export interface ResultadoCitacoes {
+  pergunta: PerguntaCitada;
+  enviados: TrechoVetorial[];
+  frases: FraseConferida[];
+  comFonte: boolean;
   resposta: RespostaPossivel;
 }

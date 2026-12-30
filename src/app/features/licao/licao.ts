@@ -19,6 +19,7 @@ import { NaoEncontrado } from '../../shared/ui/nao-encontrado/nao-encontrado';
 import { ExplicacaoEtapa } from './explicacao-etapa/explicacao-etapa';
 import { LinhaEtapas } from './linha-etapas/linha-etapas';
 import { PalcoChunking } from './palco-chunking/palco-chunking';
+import { PalcoCitacoes } from './palco-citacoes/palco-citacoes';
 import { PalcoEmbeddings } from './palco-embeddings/palco-embeddings';
 import { PalcoHibrida } from './palco-hibrida/palco-hibrida';
 import { PalcoReranking } from './palco-reranking/palco-reranking';
@@ -34,6 +35,7 @@ import { PalcoReranking } from './palco-reranking/palco-reranking';
     LinhaEtapas,
     NaoEncontrado,
     PalcoChunking,
+    PalcoCitacoes,
     PalcoEmbeddings,
     PalcoHibrida,
     PalcoReranking,

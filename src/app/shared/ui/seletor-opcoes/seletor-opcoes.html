@@ -2,6 +2,7 @@
   @for (opcao of opcoes(); track opcao.valor) {
     <button
       type="button"
+      [disabled]="desativado()"
       [attr.aria-pressed]="opcao.valor === valor()"
       (click)="valor.set(opcao.valor)"
     >

@@ -1,0 +1,22 @@
+<app-moldura-laboratorio
+  nomeLeitura="Fontes"
+  [metricas]="metricas()"
+  [resposta]="resultado().resposta"
+  [legenda]="legenda()"
+  [(lendo)]="lendo"
+  [(pausado)]="pausado"
+  [(execucao)]="execucao"
+>
+  @if (lendo()) {
+    <app-lista-fontes leitura [resultado]="resultado()" />
+  } @else {
+    <app-frases-fontes
+      diagrama
+      [cenario]="cenario()"
+      [resultado]="resultado()"
+      [conferindo]="conferindo()"
+      [pausado]="pausado()"
+      [execucao]="execucao()"
+    />
+  }
+</app-moldura-laboratorio>

@@ -29,6 +29,10 @@ button[aria-pressed='true'] {
   color: v.$sobre-verde;
 }
 
+button:disabled {
+  opacity: 0.45;
+}
+
 @media (max-width: v.$bp-medio) {
   button {
     flex: 1;

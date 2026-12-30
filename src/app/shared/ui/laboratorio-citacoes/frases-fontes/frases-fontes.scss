@@ -1,0 +1,20 @@
+@use 'variaveis' as v;
+
+:host {
+  display: block;
+  min-height: 0;
+}
+
+app-palco-isometrico {
+  height: 100%;
+}
+
+.ligacao {
+  stroke: v.$ok;
+  stroke-width: 2;
+}
+
+.solta {
+  stroke: v.$erro;
+  stroke-dasharray: 5 4;
+}

@@ -20,7 +20,7 @@ export interface ItemPrateleira {
   id: string;
   vaga: number;
   nivel: number;
-  classe: 'comum' | 'enviado' | 'certo' | 'faltou' | 'fora' | 'faltou fora';
+  classe: 'comum' | 'enviado' | 'certo' | 'faltou' | 'fora' | 'faltou fora' | 'errado';
   etiqueta: string | null;
 }
 
@@ -29,6 +29,7 @@ export interface ColunaDesenhada extends Caixa {
   classe: string;
   numero: number;
   posicaoDoNumero: string;
+  meio: Ponto;
 }
 
 export interface PrateleiraDesenhada {
@@ -72,6 +73,7 @@ function desenhaColuna(medidas: MedidasPrateleira, item: ItemPrateleira): Coluna
     id: item.id,
     classe: `coluna ${item.classe}`,
     numero: item.vaga + 1,
+    meio,
     posicaoDoNumero: `translate(${meio.horizontal} ${meio.vertical + 4})`,
   };
 }

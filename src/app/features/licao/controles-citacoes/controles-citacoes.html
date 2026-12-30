@@ -1,0 +1,22 @@
+<div class="grupo">
+  Instrução ao modelo
+  <app-seletor-opcoes
+    rotulo="Instrução ao modelo"
+    [opcoes]="instrucoes"
+    [valor]="configuracao().instrucao"
+    (valorChange)="muda({ instrucao: $event })"
+  />
+</div>
+<div class="grupo">
+  Conferência
+  <app-seletor-opcoes
+    rotulo="Conferência"
+    [opcoes]="conferencias"
+    [desativado]="semFonte()"
+    [valor]="configuracao().conferencia"
+    (valorChange)="muda({ conferencia: $event })"
+  />
+</div>
+<button class="restaurar" type="button" [disabled]="!alterada()" (click)="restaurar.emit()">
+  Restaurar
+</button>

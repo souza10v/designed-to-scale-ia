@@ -1,0 +1,13 @@
+<app-laboratorio-citacoes
+  class="cartao"
+  [cenario]="licao().cenario"
+  [configuracao]="configuracao()"
+  [(pausado)]="pausado"
+  [(execucao)]="execucao"
+/>
+<app-controles-citacoes
+  class="cartao"
+  [(configuracao)]="configuracao"
+  [alterada]="alterada()"
+  (restaurar)="restaura()"
+/>

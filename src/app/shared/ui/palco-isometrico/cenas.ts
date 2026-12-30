@@ -125,3 +125,23 @@ export const CENA_RERANKING_ESTREITA: Cena = {
   caminhoPedacos: [ponto(250, 398), ponto(250, 500), ponto(170, 500)],
   caminhosExtras: [{ nome: 'pedaco', pontos: [ponto(147, 326), ponto(190, 340)] }],
 };
+
+export const CENA_CITACOES_LARGA: Cena = {
+  ...CENA_FITA_LARGA,
+  nomeColecao: ponto(172, 130),
+  caminhoBusca: [ponto(343, 289), ponto(488, 217)],
+  caminhosExtras: [{ nome: 'pedaco', pontos: [ponto(285, 128), ponto(285, 262)] }],
+};
+
+export const CENA_CITACOES_ESTREITA: Cena = {
+  ...CENA_FITA_ESTREITA,
+  altura: 494,
+  busca: ponto(88, 330),
+  modelo: ponto(312, 420),
+  pergunta: ponto(122, 440),
+  nomeColecao: ponto(74, 28),
+  caminhoPergunta: [ponto(88, 418), ponto(88, 390)],
+  caminhoBusca: [ponto(147, 330), ponto(240, 330), ponto(240, 206)],
+  caminhoPedacos: [ponto(300, 236), ponto(300, 362)],
+  caminhosExtras: [{ nome: 'pedaco', pontos: [ponto(88, 198), ponto(88, 274)] }],
+};

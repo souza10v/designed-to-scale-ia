@@ -13,6 +13,7 @@ import { Progresso } from '../../core/progresso';
 import { Etiquetas } from '../../shared/ui/etiquetas/etiquetas';
 import { Icone } from '../../shared/ui/icone/icone';
 import { LaboratorioChunking } from '../../shared/ui/laboratorio-chunking/laboratorio-chunking';
+import { LaboratorioCitacoes } from '../../shared/ui/laboratorio-citacoes/laboratorio-citacoes';
 import { LaboratorioEmbeddings } from '../../shared/ui/laboratorio-embeddings/laboratorio-embeddings';
 import { LaboratorioHibrido } from '../../shared/ui/laboratorio-hibrido/laboratorio-hibrido';
 import { LaboratorioReranking } from '../../shared/ui/laboratorio-reranking/laboratorio-reranking';
@@ -26,6 +27,7 @@ import { OpcoesExercicio } from './opcoes-exercicio/opcoes-exercicio';
     Etiquetas,
     Icone,
     LaboratorioChunking,
+    LaboratorioCitacoes,
     LaboratorioEmbeddings,
     LaboratorioHibrido,
     LaboratorioReranking,

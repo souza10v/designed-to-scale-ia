@@ -1,0 +1,34 @@
+<app-palco-isometrico
+  nomeEntrada="Modelo"
+  iconeEntrada="modelo"
+  nomeColecao="Trechos enviados"
+  [nomeSaida]="conferindo() ? 'Conferir' : 'Direto'"
+  [iconeSaida]="conferindo() ? 'conferir' : 'avancar'"
+  [cena]="cena()"
+  [descricao]="descricao()"
+  [publico]="cenario().publico"
+  [pergunta]="resultado().pergunta.texto"
+  [resposta]="resultado().resposta"
+  [pausado]="pausado()"
+  [execucao]="execucao()"
+>
+  <svg:g fundo>
+    <svg:g app-prateleira [desenho]="trechos()"></svg:g>
+    <svg:g app-prateleira [desenho]="frases()"></svg:g>
+    @for (ligacao of ligacoes(); track ligacao.id) {
+      <svg:line
+        class="ligacao"
+        [class.solta]="!ligacao.sustentada"
+        [attr.x1]="ligacao.origem.horizontal"
+        [attr.y1]="ligacao.origem.vertical"
+        [attr.x2]="ligacao.destino.horizontal"
+        [attr.y2]="ligacao.destino.vertical"
+      />
+    }
+  </svg:g>
+
+  <svg:g frente>
+    <svg:g app-etiqueta-isometrica [centro]="disposicao().nomeFrases" [linhas]="['Frases']"></svg:g>
+    <svg:g app-etiquetas-ancoradas [etiquetas]="etiquetas()"></svg:g>
+  </svg:g>
+</app-palco-isometrico>

@@ -1,9 +1,11 @@
+import { montaMetricasCitacoes } from './metricas-citacoes';
 import { montaMetricasVetoriais } from './metricas-embeddings';
 import { montaMetricasHibridas } from './metricas-hibrida';
 import { montaMetricas } from './metricas-rag';
 import { montaMetricasReranking } from './metricas-reranking';
 import { LicaoCompleta, Metrica, Mudanca } from './models';
 import { simulaRag } from './simulador-chunking';
+import { simulaCitacoes } from './simulador-citacoes';
 import { simulaBuscaVetorial } from './simulador-embeddings';
 import { simulaBuscaHibrida } from './simulador-hibrido';
 import { simulaReranking } from './simulador-reranking';
@@ -46,6 +48,13 @@ function medeEtapa(licao: LicaoCompleta, indice: number): Medicao {
       return {
         pergunta: configuracao.pergunta,
         metricas: montaMetricasHibridas(simulaBuscaHibrida(licao.cenario, configuracao)),
+      };
+    }
+    case 'citacoes': {
+      const { configuracao } = licao.etapas[indice];
+      return {
+        pergunta: configuracao.pergunta,
+        metricas: montaMetricasCitacoes(simulaCitacoes(licao.cenario, configuracao)),
       };
     }
     case 'reranking': {

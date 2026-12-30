@@ -5,7 +5,9 @@ import { EXERCICIO_TROCA_DE_MODELO } from './conteudo/exercicio-troca-de-modelo'
 import { EXERCICIO_FUSAO_DESIGUAL } from './conteudo/exercicio-fusao-desigual';
 import { LICAO_BUSCA_HIBRIDA } from './conteudo/licao-busca-hibrida';
 import { EXERCICIO_RERANKER_SEM_ESCOLHA } from './conteudo/exercicio-reranker-sem-escolha';
+import { EXERCICIO_FONTE_SEM_RESPALDO } from './conteudo/exercicio-fonte-sem-respaldo';
 import { LICAO_CHUNKING } from './conteudo/licao-chunking';
+import { LICAO_CITACOES } from './conteudo/licao-citacoes';
 import { LICAO_EMBEDDINGS } from './conteudo/licao-embeddings';
 import { LICAO_RERANKING } from './conteudo/licao-reranking';
 import { Curso, Exercicio, ItemBusca, LicaoCompleta, LicaoResumo } from './models';
@@ -17,12 +19,14 @@ export class Catalogo {
     LICAO_EMBEDDINGS,
     LICAO_BUSCA_HIBRIDA,
     LICAO_RERANKING,
+    LICAO_CITACOES,
   ];
   readonly exercicios: readonly Exercicio[] = [
     EXERCICIO_PLANO_ERRADO,
     EXERCICIO_TROCA_DE_MODELO,
     EXERCICIO_FUSAO_DESIGUAL,
     EXERCICIO_RERANKER_SEM_ESCOLHA,
+    EXERCICIO_FONTE_SEM_RESPALDO,
   ];
 
   readonly cursos: readonly Curso[] = CURSOS;

@@ -58,6 +58,14 @@
               [(execucao)]="execucao"
             />
           }
+          @case ('citacoes') {
+            <app-palco-citacoes
+              [licao]="licao"
+              [numero]="numero()"
+              [(pausado)]="pausado"
+              [(execucao)]="execucao"
+            />
+          }
         }
         <app-linha-etapas
           class="cartao"

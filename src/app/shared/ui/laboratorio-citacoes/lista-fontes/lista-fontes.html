@@ -1,0 +1,35 @@
+@if (vazia()) {
+  <p class="aviso">O modelo não escreveu nenhuma frase: ele preferiu dizer que não encontrou.</p>
+}
+<ol>
+  @for (conferida of resultado().frases; track conferida.frase.id) {
+    <li [class.barrada]="!conferida.mostrada">
+      <h3>{{ conferida.texto }}</h3>
+      @if (resultado().comFonte) {
+        <p><strong>Citação:</strong> "{{ conferida.frase.citacao }}"</p>
+        <p>
+          <strong>Trecho {{ conferida.numeroDaFonte }}:</strong>
+          {{ conferida.trechoDaFonte.texto }}
+        </p>
+        <ul>
+          <li [class.falhou]="!conferida.citacaoExiste">
+            <app-icone [nome]="conferida.citacaoExiste ? 'certo' : 'fechar'" />
+            {{
+              conferida.citacaoExiste ? 'A citação está no trecho' : 'A citação não está no trecho'
+            }}
+          </li>
+          <li [class.falhou]="!conferida.frase.sustentada">
+            <app-icone [nome]="conferida.frase.sustentada ? 'certo' : 'fechar'" />
+            {{
+              conferida.frase.sustentada
+                ? 'O trecho sustenta a frase'
+                : 'O trecho não sustenta a frase'
+            }}
+          </li>
+        </ul>
+      } @else {
+        <p>Sem fonte. Não há como conferir.</p>
+      }
+    </li>
+  }
+</ol>

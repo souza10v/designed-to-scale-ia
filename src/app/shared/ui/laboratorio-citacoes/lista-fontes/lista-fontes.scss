@@ -1,0 +1,60 @@
+@use 'variaveis' as v;
+
+:host {
+  display: block;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+ol > li,
+.aviso {
+  margin-bottom: 8px;
+  padding: 10px 14px;
+  border: 1px solid v.$linha-forte;
+  border-radius: 10px;
+  background: v.$claro;
+  font-size: 12px;
+}
+
+.barrada {
+  border-style: dashed;
+
+  h3 {
+    color: v.$suave;
+    text-decoration: line-through;
+  }
+}
+
+h3 {
+  margin-bottom: 4px;
+  font-size: 13.5px;
+}
+
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+ul li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.falhou {
+  color: v.$rosa-texto;
+}
+
+@media (max-width: v.$bp-medio) {
+  ol > li,
+  .aviso {
+    font-size: 14px;
+  }
+
+  h3 {
+    font-size: 15px;
+  }
+}

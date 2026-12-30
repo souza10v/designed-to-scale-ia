@@ -15,5 +15,6 @@ export interface OpcaoSeletor<Valor> {
 export class SeletorOpcoes<Valor extends string> {
   readonly rotulo = input.required<string>();
   readonly opcoes = input.required<readonly OpcaoSeletor<Valor>[]>();
+  readonly desativado = input(false);
   readonly valor = model.required<Valor>();
 }

@@ -16,6 +16,7 @@ npx ng build
 - `src/app/core/simulador-embeddings.ts`: compara vetores, aplica filtro, nota mínima e índice
 - `src/app/core/simulador-hibrido.ts`: funde a busca por palavras com a busca por significado
 - `src/app/core/simulador-reranking.ts`: relê os candidatos da busca híbrida e refaz a ordem
+- `src/app/core/simulador-citacoes.ts`: confere a citação de cada frase e decide o que vai para a tela
 - `src/app/shared/ui/palco-isometrico/`: cenário comum a todos os diagramas
 - `src/app/shared/ui/laboratorio-*/`: diagrama de cada assunto, usado pela lição e pelo exercício
 
