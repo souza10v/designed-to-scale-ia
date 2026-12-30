@@ -191,6 +191,16 @@ export const REDES = montaLicao({
       { treino: 'bastante' },
     ],
   ],
+  aprofundamento: [
+    'Com milhares de e-mails rotulados, a própria rede descobre que "não chegou" e "cadê meu pedido" apontam para o mesmo lado.',
+    'A função aplicada depois da soma é o que permite à rede aprender relações que não são uma linha reta.',
+    'Cada camada recebe números e devolve números. Os nomes como irritação são uma interpretação nossa, a rede não os define.',
+    'A taxa de aprendizado controla o tamanho do ajuste: grande demais e o erro oscila, pequena demais e o treino não anda.',
+    'Generalizar só vale para casos parecidos com os do treino. Um e-mail em outro idioma pode falhar por completo.',
+    'Sinais disso: confiança alta em respostas erradas e grande diferença entre o acerto no treino e fora dele.',
+    'Costuma-se separar três partes: treino, validação para decidir quando parar e teste, usado só no fim.',
+    'Um LLM tem bilhões de pesos e usa como exemplo o próprio texto: a resposta certa é o token que vem a seguir.',
+  ],
   exercicio: {
     titulo: 'Perfeito no treino, ruim na vida real',
     situacao: [

@@ -36,7 +36,7 @@ export const EFICIENCIA = montaLicao({
       resposta: 'v|Cabe|Roda com uma perda pequena de qualidade nos testes.',
       metricas: [
         'Memória|metade ou menos|o',
-        'Velocidade|maior|o',
+        'Velocidade|em geral maior|o',
         'Qualidade|quase igual|o',
         'Cabe|sim|o',
       ],
@@ -149,6 +149,16 @@ export const EFICIENCIA = montaLicao({
       'Comece pela opção que não exige treinar.',
       { tecnica: 'quantizar' },
     ],
+  ],
+  aprofundamento: [
+    'Conta rápida: 70 bilhões de pesos em 16 bits ocupam cerca de 140 GB, sem contar o cache das conversas.',
+    'Em 8 bits, o mesmo modelo cai para cerca de 70 GB, e em 4 bits para cerca de 35 GB.',
+    'Compare a versão reduzida e a original nos mesmos casos, inclusive cálculo, código e português.',
+    'Há formas de deixar parte dos especialistas fora da placa, ao custo de velocidade.',
+    'Tokens diferentes da mesma frase podem ir para especialistas diferentes.',
+    'O aluno herda também os erros do professor. Revise uma amostra dos exemplos gerados antes de treinar.',
+    'A licença do modelo aberto também importa: nem todo modelo que se pode baixar pode ser usado de qualquer forma.',
+    'As técnicas se combinam: um modelo destilado ainda pode ser quantizado.',
   ],
   exercicio: {
     titulo: 'O modelo não cabe na placa',

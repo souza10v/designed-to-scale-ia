@@ -141,6 +141,16 @@ export const TESTES = montaLicao({
       { conjunto: 'reais' },
     ],
   ],
+  aprofundamento: [
+    'Três perguntas mal cobrem um tema. Uma mudança pode ajudar essas três e piorar outras vinte.',
+    'Perguntas com erros de digitação e frases incompletas são parte do uso real.',
+    'Quem usa o produto ou atende clientes conhece os casos difíceis melhor que quem escreve o prompt.',
+    'Critérios como "cita o prazo de 30 dias" são verificáveis. "Responde bem" não é.',
+    'Guarde o resultado de cada caso por versão, para comparar quais mudaram.',
+    'Se um caso passa em três de cinco execuções, trate como instável e investigue.',
+    'Remova ou atualize casos quando a regra do negócio mudar, ou o teste passa a cobrar o errado.',
+    'Trinta casos com critério claro já permitem dizer se uma mudança ajudou.',
+  ],
   exercicio: {
     titulo: 'Passou nos testes e falhou',
     situacao: [

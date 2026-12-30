@@ -193,6 +193,16 @@ export const ATUALIZACAO = montaLicao({
       { sincronia: 'incremental', permissao: 'antes' },
     ],
   ],
+  aprofundamento: [
+    'Defina quanto atraso é aceitável: minutos para preços, um dia para manuais, e monitore se a carga rodou.',
+    'Se o documento some da origem, os trechos dele precisam ser apagados do índice e dos caches.',
+    'Um teste útil: pergunte, como usuário sem acesso, algo que só existe em documento restrito.',
+    'O mesmo vale para resumos e memórias gerados a partir de documentos restritos.',
+    'O problema aparece mais quando os documentos restritos são muito parecidos com a pergunta.',
+    'Nem todo banco vetorial filtra durante a busca da mesma forma. Confira se o seu não filtra só depois.',
+    'Registre quais trechos foram usados em cada resposta, para saber quem pode ter visto o quê.',
+    'Faça o teste de permissão rodar automaticamente a cada mudança.',
+  ],
   exercicio: {
     titulo: 'O estagiário viu o bônus da diretoria',
     situacao: [

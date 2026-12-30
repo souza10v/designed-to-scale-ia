@@ -219,6 +219,16 @@ export const PREPARACAO = montaLicao({
       { extracao: 'tabela', limpeza: 'sim' },
     ],
   ],
+  aprofundamento: [
+    'Alguns PDFs têm marcação de estrutura, mas muitos não, e não dá para contar com ela.',
+    'Procure no texto extraído frases que começam num assunto e terminam em outro. É o sintoma clássico.',
+    'Teste com páginas com notas de rodapé, caixas laterais e texto em volta de imagens.',
+    'Tabelas que atravessam páginas pedem cuidado: a segunda página pode vir sem o cabeçalho.',
+    'Peça ao OCR a confiança de cada trecho, se ele oferecer, e revise os de baixa confiança.',
+    'Uma forma de achar repetições é procurar linhas iguais na maioria das páginas.',
+    'Com o número da página guardado, a resposta pode levar a pessoa direto ao lugar certo.',
+    'Reprocessar precisa ser fácil: quando a extração melhorar, você vai querer refazer o índice inteiro.',
+  ],
   exercicio: {
     titulo: 'O preço certo saiu trocado',
     situacao: [

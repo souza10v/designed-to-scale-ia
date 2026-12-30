@@ -148,6 +148,16 @@ export const FINETUNING = montaLicao({
       { abordagem: 'ajuste', dados: 'bons' },
     ],
   ],
+  aprofundamento: [
+    'Meça o resultado do melhor prompt antes de treinar: ele é a linha de base.',
+    'Escreva o motivo como número: reduzir o prompt de 4 mil para 500 tokens mantendo o acerto.',
+    'Exemplos contraditórios ensinam inconsistência. Padronize antes.',
+    'Se os casos de teste vierem das mesmas conversas do treino, o resultado parece melhor do que é.',
+    'Inclua exemplos do que recusar e de quando dizer que não sabe.',
+    'Modelos ajustados podem ter preço por uso diferente do modelo base. Confira.',
+    'Guarde os dados e a configuração do treino, para refazer em um modelo novo.',
+    'Publique aos poucos, como qualquer mudança, e compare com a linha de base em uso real.',
+  ],
   exercicio: {
     titulo: 'O ajuste ficou grosseiro',
     situacao: [

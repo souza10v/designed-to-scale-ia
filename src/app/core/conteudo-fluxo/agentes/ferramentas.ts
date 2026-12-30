@@ -170,6 +170,16 @@ export const FERRAMENTAS = montaLicao({
       { descricao: 'clara', validacao: 'sim' },
     ],
   ],
+  aprofundamento: [
+    'O modelo nunca vê o seu banco nem a sua rede. Só o texto que a ferramenta devolve.',
+    'Nomes como pedido e pedido2 não dizem nada. Prefira consultar_pedido e cancelar_pedido.',
+    'Descreva também o efeito: cancela de forma definitiva, ou apenas consulta, sem alterar nada.',
+    'Para ações que alteram dados, a validação deve incluir a confirmação explícita do cliente.',
+    'Um cliente poderia escrever o número de outra pessoa na conversa. A consulta deve filtrar pelo usuário autenticado.',
+    'Não devolva detalhes internos como rastros de pilha: além de inúteis para o modelo, podem expor o sistema.',
+    'Cada definição de ferramenta ocupa contexto em todas as chamadas, mesmo quando não é usada.',
+    'Registre nome, argumentos, resultado e quem pediu, sem gravar segredos.',
+  ],
   exercicio: {
     titulo: 'Cancelamento sem pedir',
     situacao: [

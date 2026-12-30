@@ -143,6 +143,16 @@ export const ROTEAMENTO = montaLicao({
       { rota: 'rotear' },
     ],
   ],
+  aprofundamento: [
+    'Faça a conta por tipo de pergunta: onde está o volume e onde está o gasto.',
+    'Cada erro pode virar um segundo contato, que é outra chamada e talvez uma pessoa.',
+    'Regras como tamanho da mensagem e presença de valores já separam muitos casos.',
+    'Meça dois erros do roteador: difícil mandado ao pequeno e fácil mandado ao grande.',
+    'Exemplos de checagem: JSON válido, número presente no documento ou teste de código passando.',
+    'Some o custo das tentativas reprovadas, ou a cascata parecerá mais barata do que é.',
+    'Classificar os e-mails do dia anterior é um bom candidato a lote; um chat não é.',
+    'Reveja a divisão quando mudar de modelo, porque o que era difícil pode deixar de ser.',
+  ],
   exercicio: {
     titulo: 'Fatura alta, maioria simples',
     situacao: [

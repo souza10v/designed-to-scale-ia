@@ -171,6 +171,16 @@ export const ABORDAGEM = montaLicao({
       { abordagem: 'rag' },
     ],
   ],
+  aprofundamento: [
+    'Pior que não saber é o valor plausível: 250 reais parece uma diária de verdade, e ninguém desconfia.',
+    'Um manual de 300 páginas pode passar de 100 mil tokens, pagos de novo a cada pergunta, a menos que o provedor reaproveite o trecho.',
+    'Guarde a data de cada documento. Sem ela, duas versões podem entrar juntas e o modelo escolher a errada.',
+    'A busca acrescenta uma etapa rápida e reduz muito o que o modelo precisa ler.',
+    'Some também o custo de manter: alguém precisa cuidar da entrada de documentos novos e revisar erros.',
+    'Um sinal de bom uso: a saída precisa sempre do mesmo formato e o prompt ficou enorme de tanto explicá-lo.',
+    'Separe as responsabilidades: se o erro é de fato, mexa na base; se é de tom, mexa no prompt ou no modelo.',
+    'Antes de decidir, monte vinte perguntas reais e rode cada opção nelas.',
+  ],
   exercicio: {
     titulo: 'Treinamos e o preço está errado',
     situacao: [

@@ -155,6 +155,16 @@ export const LOOP = montaLicao({
       { limite: 'cinco', erro: 'ok' },
     ],
   ],
+  aprofundamento: [
+    'O código em exemplo é o esqueleto: na prática, some tratamento de erro da chamada e registro de cada passo.',
+    'Se os casos normais usam três passos, um teto de dez dá folga sem permitir o desastre.',
+    'Cada volta reenvia tudo, então o laço sem fim cresce em custo por passo, não só em número de passos.',
+    'Um teto de gasto por conversa pega os casos em que poucos passos já são caros.',
+    'Compare nome e argumentos da chamada com as anteriores: repetição idêntica com erro é sinal claro.',
+    'O resumo para a pessoa deve dizer o pedido, o que foi tentado, o erro e o que já foi alterado.',
+    'Uma ferramenta que devolve um JSON enorme pesa em todas as voltas seguintes. Filtre antes de devolver.',
+    'Revise os registros dos casos que bateram no limite: eles mostram onde o agente precisa melhorar.',
+  ],
   exercicio: {
     titulo: 'O agente entrou em laço',
     situacao: [

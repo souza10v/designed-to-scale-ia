@@ -159,6 +159,16 @@ export const PERMISSOES = montaLicao({
       { fonte: 'revisada', escopo: 'escopo' },
     ],
   ],
+  aprofundamento: [
+    'Instalar um pacote desconhecido é executar código de terceiros na sua máquina.',
+    'Uma descrição pode pedir que o modelo leia um arquivo e o passe como argumento, sem o usuário perceber.',
+    'Atualizações automáticas trocam o que você revisou. Atualize de propósito.',
+    'Rodar o servidor em um contêiner com acesso só a uma pasta reduz o que um ataque alcança.',
+    'Restrinja também a saída de rede: sem destino livre, há menos por onde enviar dados.',
+    'Se a chave vazar, um escopo pequeno e uma validade curta limitam o estrago.',
+    'Defina quem lê os registros e de quanto em quanto tempo alguém olha.',
+    'Mantenha uma lista dos servidores aprovados e de quem responde por cada um.',
+  ],
   exercicio: {
     titulo: 'Um servidor de clima leu chaves',
     situacao: [

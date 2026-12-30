@@ -140,6 +140,16 @@ export const ESCOLHA = montaLicao({
       { criterio: 'testes' },
     ],
   ],
+  aprofundamento: [
+    'Muitos rankings medem perguntas gerais ou matemática. Triagem de e-mail em português pode ordenar os modelos de outro jeito.',
+    'Um reembolso classificado como elogio pode gerar reclamação e retrabalho que custam mais que milhares de chamadas.',
+    'Exemplo de meta: 95% de acerto, resposta em até três segundos e um teto de gasto por mil e-mails.',
+    'Inclua casos difíceis de verdade: ironia, dois assuntos no mesmo e-mail e mensagens curtas demais.',
+    'Para erros caros, como reembolso, vale olhar o acerto daquela classe separado do total.',
+    'Cada modelo pode precisar de um prompt um pouco diferente. Ajuste cada um antes de comparar, com o mesmo esforço.',
+    'Quando um modelo for aposentado, você já terá os casos e a meta para escolher o substituto.',
+    'Guarde a tabela com acerto, custo e espera de cada candidato. Ela explica a escolha daqui a seis meses.',
+  ],
   exercicio: {
     titulo: 'Gastando demais na triagem',
     situacao: ['A triagem usa o maior modelo e a conta ficou alta.', 'A meta é 95% de acerto.'],

@@ -148,6 +148,16 @@ export const TREINAMENTO = montaLicao({
       { fase: 'preferencia' },
     ],
   ],
+  aprofundamento: [
+    'Os fatos aprendidos têm uma data de corte. O que veio depois só entra pelo contexto.',
+    'Para um modelo base responder, era preciso montar um texto que a resposta continuasse naturalmente, como uma lista de perguntas e respostas.',
+    'A qualidade pesa mais que a quantidade: exemplos com erros ensinam os erros.',
+    'Variar o tipo de pedido no treino ajuda o modelo a seguir instruções que nunca viu.',
+    'Escolher entre duas respostas é mais fácil e consistente para uma pessoa do que dar nota isolada.',
+    'Recusas também podem errar para o outro lado, negando pedidos inofensivos. Meça os dois.',
+    'Uma resposta longa e confiante pode ser premiada sem estar certa. Verifique fatos com a fonte.',
+    'Ajuste fino próprio costuma partir de um modelo já instruído, e não do modelo base.',
+  ],
   exercicio: {
     titulo: 'O modelo só continua a pergunta',
     situacao: [

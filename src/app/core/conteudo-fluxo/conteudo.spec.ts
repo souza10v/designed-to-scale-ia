@@ -69,6 +69,14 @@ describe('lições em fluxo', () => {
     }
   });
 
+  it('explicam cada etapa em três parágrafos', async () => {
+    for (const { licao } of await carregaTodos()) {
+      for (const etapa of licao.etapas) {
+        expect(etapa.paragrafos.filter(Boolean).length, `${licao.id}: ${etapa.rotulo}`).toBe(3);
+      }
+    }
+  });
+
   it('têm um exercício em que só a opção certa resolve', async () => {
     for (const { licao, exercicio } of await carregaTodos()) {
       const situacao = (configuracao: ConfiguracaoFluxo) =>

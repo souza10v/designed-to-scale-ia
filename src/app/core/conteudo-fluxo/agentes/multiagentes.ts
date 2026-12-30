@@ -148,6 +148,16 @@ export const MULTIAGENTES = montaLicao({
       { arranjo: 'um', tarefa: 'acoplada' },
     ],
   ],
+  aprofundamento: [
+    'Muitas vezes um agente com boas ferramentas faz o que três fariam, com menos peças para falhar.',
+    'Cada subagente devolve só o resultado, e o coordenador não precisa carregar as buscas feitas.',
+    'Se os itens têm o mesmo formato, um laço com chamadas paralelas pode bastar, sem agentes.',
+    'Compare o gasto total e o tempo com a versão de um agente no mesmo caso.',
+    'Sintoma comum: dois agentes resolvem a mesma parte e ninguém resolve outra.',
+    'Passe junto as decisões já tomadas, como moeda, período e critérios de comparação.',
+    'Peça fontes a cada subagente, para que o coordenador possa conferir o que for decisivo.',
+    'Registre o rastro de cada agente, senão um erro no resultado final não tem origem identificável.',
+  ],
   exercicio: {
     titulo: 'O relatório não fecha',
     situacao: [

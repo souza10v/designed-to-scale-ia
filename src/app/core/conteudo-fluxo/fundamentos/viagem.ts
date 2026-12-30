@@ -186,6 +186,16 @@ export const VIAGEM = montaLicao({
       { instrucao: 'sim', limite: 'folgado' },
     ],
   ],
+  aprofundamento: [
+    'A mesma pergunta em uma loja de móveis e em um aplicativo de comida pede respostas diferentes. Sem dizer qual é o caso, sobra ao modelo a resposta que serve para todos.',
+    'A frase "Meu pedido atrasou" tem cerca de dez tokens, mas o número exato depende do tokenizador de cada modelo.',
+    'É a chamada autorregressiva: a saída de um passo vira entrada do seguinte. Um erro no começo pode puxar o resto da resposta para o mesmo lado.',
+    'Ponha na instrução o que muda a resposta: prazos, canais, o que o assistente não pode prometer e quando passar para uma pessoa.',
+    'Para ele lembrar do nome do cliente na quinta mensagem, o seu código precisa reenviar a primeira ou guardar o nome e colocá-lo na entrada.',
+    'As APIs devolvem um motivo de parada junto com o texto. Trate o caso de limite: aumente o teto, peça a continuação ou avise a pessoa.',
+    'Você também pode definir sequências de parada, textos que encerram a geração quando aparecem. Servem para não deixar o modelo escrever além do bloco esperado.',
+    'Quando algo der errado, pergunte em qual trecho do caminho foi: entrada incompleta, escolha do token, limite ou leitura da resposta no seu código.',
+  ],
   exercicio: {
     titulo: 'As respostas chegam pela metade',
     situacao: [

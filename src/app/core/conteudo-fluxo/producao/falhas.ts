@@ -32,6 +32,24 @@ export const FALHAS = montaLicao({
   ],
   estados: [
     {
+      quando: { retry: 'imediata', reserva: 'sim' },
+      resposta:
+        'a|Atende, mas atrapalha|A reserva responde depois de várias tentativas inúteis no principal.',
+      metricas: [
+        'Sucesso|alto|o',
+        'Carga no provedor|multiplicada|e',
+        'Usuário|espera mais|a',
+        'Recupera|sim, com custo|a',
+      ],
+      origem: [
+        'Tentativa|3|x|429.',
+        'De novo|3|x|429.',
+        'De novo|3|x*|Atrasa o principal ainda mais.',
+        'Reserva|5|v|Entrou tarde.',
+      ],
+      destino: ['Resposta|5|e|Chegou, depois de esperar.'],
+    },
+    {
       quando: { retry: 'nenhuma', reserva: 'nao' },
       resposta: 'x|Erro na tela|Ocorreu um erro inesperado.',
       metricas: [
@@ -176,6 +194,16 @@ export const FALHAS = montaLicao({
       'Só é resiliente o que foi testado.',
       { retry: 'recuo', reserva: 'sim' },
     ],
+  ],
+  aprofundamento: [
+    'Os provedores costumam limitar por pedidos e por tokens em uma janela de tempo.',
+    'Com mil usuários repetindo juntos, cada falha vira várias chamadas novas.',
+    'Defina um número máximo de tentativas e um tempo total, para o usuário não esperar sem fim.',
+    'Repetir um pedido com o mesmo erro de formato só gasta. Corrija a entrada ou avise.',
+    'O modelo reserva pode precisar de outro prompt. Teste os dois com os mesmos casos.',
+    'Guarde o pedido numa fila quando não for urgente, e avise quando ficar pronto.',
+    'Depois do intervalo, deixe passar poucas chamadas de teste antes de liberar tudo.',
+    'Ensaie: simule o provedor fora do ar e veja o que o usuário enxerga.',
   ],
   exercicio: {
     titulo: 'A tempestade de repetições',

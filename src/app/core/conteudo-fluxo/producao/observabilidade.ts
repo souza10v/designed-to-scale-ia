@@ -155,6 +155,16 @@ export const OBSERVABILIDADE = montaLicao({
       { registro: 'rastro' },
     ],
   ],
+  aprofundamento: [
+    'O relato "respondeu errado ontem" sem registro não dá nem para saber o que foi perguntado.',
+    'A pergunta e a resposta mostram o sintoma, e não se o trecho certo foi encontrado.',
+    'Padrões como o OpenTelemetry permitem ligar as etapas em um rastro único.',
+    'Sem a versão, dois registros iguais podem ter vindo de comportamentos diferentes.',
+    'Poucas pessoas avaliam. Olhe também sinais indiretos, como repetir a pergunta.',
+    'Aplique a máscara antes de gravar, e não apenas na tela de consulta.',
+    'Defina para cada alerta o que a pessoa que o recebe deve fazer.',
+    'Revise uma amostra de rastros toda semana, mesmo sem reclamação.',
+  ],
   exercicio: {
     titulo: 'Ninguém reproduz o erro',
     situacao: [

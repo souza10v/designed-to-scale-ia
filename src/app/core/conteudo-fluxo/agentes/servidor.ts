@@ -151,6 +151,16 @@ export const SERVIDOR = montaLicao({
       { exposicao: 'tarefa', saida: 'enxuto' },
     ],
   ],
+  aprofundamento: [
+    'Quarenta descrições ocupam contexto em toda chamada e deixam nomes parecidos competindo entre si.',
+    'Parta de frases de usuários: "cadê meu pedido" e "quero trocar" viram duas ferramentas.',
+    'Uma descrição que diz o que a ferramenta não faz também evita escolhas erradas.',
+    'Em testes, rode o servidor com um inspetor e veja se as mensagens saem limpas.',
+    'Converter para frases curtas, como "Pedido 4821: em rota, previsão dia 12", gasta pouco e é fácil de ler.',
+    'O servidor deve identificar o usuário pela sessão autenticada, e não por um argumento escolhido pelo modelo.',
+    'Inclua testes para argumentos inválidos e usuários sem permissão, não só o caminho feliz.',
+    'Publique com número de versão, para quem usa saber quando uma ferramenta mudou.',
+  ],
   exercicio: {
     titulo: 'O modelo apagou um pedido',
     situacao: ['O servidor expõe todas as rotas, inclusive apagar.', 'Ninguém pediu para apagar.'],

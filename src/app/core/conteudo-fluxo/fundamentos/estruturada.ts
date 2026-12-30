@@ -33,6 +33,70 @@ export const ESTRUTURADA = montaLicao({
   ],
   estados: [
     {
+      quando: { prompt: 'vago', formato: 'pedido' },
+      resposta: 'x|Adivinhou|Claro! {"classe":"troca","pedido":4821,"urgente":false}',
+      metricas: [
+        'Classe|errada|e',
+        'Leitura no código|às vezes falha|a',
+        'Campos|2 de 3|a',
+        'Retrabalho|alto|e',
+      ],
+      origem: [
+        'Classifique|4|x*|Sem dizer as classes nem o critério.',
+        'Pede JSON|5|c|Só o formato.',
+      ],
+      destino: [
+        'Frase antes|3|x*|Pode quebrar o parse.',
+        'classe troca|4|x*|O cliente pediu cancelamento.',
+      ],
+    },
+    {
+      quando: { prompt: 'exemplos', formato: 'livre' },
+      resposta:
+        'a|Classe certa, difícil de ler|Cancelamento. O cliente diz que o pedido 4821 veio errado.',
+      metricas: [
+        'Classe|certa|o',
+        'Leitura no código|frágil|e',
+        'Campos|2 de 3|a',
+        'Retrabalho|médio|a',
+      ],
+      origem: ['Classes|5|c|Lista fechada.', 'Exemplos|7|v*|Casos parecidos já resolvidos.'],
+      destino: ['Frase|6|x*|Sem formato, o código precisa adivinhar onde está cada campo.'],
+    },
+    {
+      quando: { prompt: 'exemplos', formato: 'pedido' },
+      resposta:
+        'a|Quase sempre válido|Aqui está: {"classe":"cancelamento","pedido":4821,"urgente":false}',
+      metricas: [
+        'Classe|certa|o',
+        'Leitura no código|às vezes falha|a',
+        'Campos|3 de 3|o',
+        'Retrabalho|baixo|a',
+      ],
+      origem: [
+        'Classes|5|c|Lista fechada.',
+        'Exemplos|7|v*|Casos de fronteira.',
+        'Pede JSON|4|c|Sem garantia.',
+      ],
+      destino: ['Frase antes|3|x*|Uma introdução quebra o parse.', 'JSON|6|e|Certo por dentro.'],
+    },
+    {
+      quando: { prompt: 'exemplos', formato: 'esquema' },
+      resposta: 'v|Pronto para o código|{"classe":"cancelamento","pedido":4821,"urgente":false}',
+      metricas: [
+        'Classe|certa|o',
+        'Leitura no código|ok|o',
+        'Campos|3 de 3|o',
+        'Retrabalho|nenhum|o',
+      ],
+      origem: [
+        'Classes|5|c|Lista fechada.',
+        'Exemplos|7|v*|Ensinam os casos de fronteira.',
+        'Esquema|6|c|Campos e tipos obrigatórios.',
+      ],
+      destino: ['JSON válido|6|v*|Os três campos preenchidos.'],
+    },
+    {
       quando: { prompt: 'vago', formato: 'livre' },
       resposta: 'x|Ilegível|Poxa, que chato! Parece uma questão de cancelamento ou talvez troca.',
       metricas: [
@@ -195,6 +259,16 @@ export const ESTRUTURADA = montaLicao({
       'Prompt é código: versione e teste.',
       { prompt: 'claro', formato: 'esquema' },
     ],
+  ],
+  aprofundamento: [
+    'Um bom teste: entregue o prompt a alguém que não conhece a empresa. Se essa pessoa não souber o que fazer, o modelo também não sabe.',
+    'Diga o que fazer nos casos ambíguos: pedido errado com vontade de cancelar conta como cancelamento ou como troca?',
+    'Separe os exemplos com marcadores claros, para o modelo não confundir o exemplo com o e-mail a classificar.',
+    'Pedir o JSON funciona melhor com um exemplo do formato, mas continua sendo uma tentativa. Trate o erro de leitura no código.',
+    'Por isso o teste precisa olhar o valor de cada campo, e não apenas se o JSON foi lido.',
+    'Os recursos de saída estruturada aceitam um subconjunto de JSON Schema, que varia entre provedores. Confira o que o seu suporta.',
+    'Meça quantos caem em não sei. Muitos casos ali indicam que faltam classes ou critérios.',
+    'Valide no código: classe dentro da lista, número de pedido existente e cliente dono do pedido.',
   ],
   exercicio: {
     titulo: 'O parser quebra de madrugada',

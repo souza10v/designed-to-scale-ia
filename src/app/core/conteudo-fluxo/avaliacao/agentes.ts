@@ -144,6 +144,16 @@ export const AVALIAR_AGENTES = montaLicao({
       { avaliar: 'trilha' },
     ],
   ],
+  aprofundamento: [
+    'O agente pode narrar uma chamada que falhou como se tivesse dado certo.',
+    'Prepare o ambiente com dados conhecidos, rode o agente e compare o estado final com o esperado.',
+    'Exigir uma ordem exata reprova soluções corretas e torna o teste frágil.',
+    'Alguns exemplos de proibição: apagar dados, pagar sem pedido e acessar outro cliente.',
+    'Acompanhe a mediana e o pior caso de passos, não só a média.',
+    'Ferramentas simuladas também permitem provocar falhas e ver como o agente reage.',
+    'Informe o resultado como proporção, por exemplo 18 de 20, junto do que falhou nas outras duas.',
+    'Leia trajetórias inteiras de vez em quando: elas revelam problemas que nenhuma métrica previu.',
+  ],
   exercicio: {
     titulo: 'Passou e causou prejuízo',
     situacao: [

@@ -167,6 +167,16 @@ export const GERACAO = montaLicao({
       { cache: 'sim', prompt: 'longo' },
     ],
   ],
+  aprofundamento: [
+    'Uma resposta de 500 tokens são 500 passagens pela rede, uma depois da outra.',
+    'Sem cache, o passo 500 refaz o trabalho sobre o prompt inteiro mais os 499 tokens já gerados.',
+    'Os valores guardados só valem enquanto o começo do texto não muda. Alterar uma palavra no início obriga a recalcular dali em diante.',
+    'A velocidade de continuação é medida em tokens por segundo e muda com o modelo, o hardware e a carga.',
+    'Ler o prompt pode ser feito em paralelo, por isso é bem mais rápido por token do que gerar.',
+    'Em servidores, a memória do cache limita quantas conversas cabem ao mesmo tempo.',
+    'Em um prompt de poucas linhas, a maior parte da espera é rede e fila, não leitura.',
+    'Se o provedor cobra menos por prefixo repetido, organize o prompt para que o fixo venha antes.',
+  ],
   exercicio: {
     titulo: 'Geração cada vez mais lenta',
     situacao: [

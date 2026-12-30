@@ -164,6 +164,16 @@ export const WORKFLOW = montaLicao({
       { estilo: 'fluxo', caso: 'padrao' },
     ],
   ],
+  aprofundamento: [
+    'Um critério prático: se você consegue desenhar o fluxograma antes, é um workflow, mesmo que use um modelo em cada passo.',
+    'O modelo ainda é útil dentro dos passos, por exemplo para classificar o pedido ou redigir a resposta.',
+    'Registre os casos que caíram fora do fluxo. Eles mostram quais ramos valem a pena e quais pedem um agente.',
+    'Adaptar exige boas mensagens de erro das ferramentas: "pedido não encontrado, peça o número" orienta o próximo passo.',
+    'Seis chamadas, cada uma reenviando o histórico, custam bem mais que seis vezes uma chamada curta.',
+    'Teste as ações proibidas em todos os caminhos: nunca trocar pedido de outro cliente, por exemplo.',
+    'O roteamento na entrada precisa de uma saída para dúvida, senão casos estranhos entram no fluxo errado.',
+    'Comece medindo quantos pedidos são de fato comuns. Sem esse número, a divisão é um palpite.',
+  ],
   exercicio: {
     titulo: 'A conta do agente está alta',
     situacao: [

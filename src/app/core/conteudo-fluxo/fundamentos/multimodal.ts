@@ -167,6 +167,16 @@ export const MULTIMODAL = montaLicao({
       { anexo: 'foto', qualidade: 'boa' },
     ],
   ],
+  aprofundamento: [
+    'Reduzir a imagem economiza, mas letras pequenas somem. Teste o menor tamanho em que os valores ainda são lidos.',
+    'Valores, datas e códigos são os pontos frágeis, porque qualquer número parece plausível.',
+    'Uma checagem simples de nitidez e iluminação no próprio aplicativo evita o envio de fotos que já se sabe ruins.',
+    'Em fluxos de voz, repita o entendimento: "Você quer cancelar o pedido 4821, certo?" antes de agir.',
+    'Compare o custo de extrair o texto do PDF com o de enviar as páginas como imagem. Para texto digital simples, extrair costuma bastar.',
+    'Se a soma dos itens não bate com o total lido, algo foi lido errado, mesmo que cada número pareça normal.',
+    'Defina também por quanto tempo a imagem fica guardada e quem pode abri-la.',
+    'Separe os erros por tipo de anexo e de qualidade. A média esconde que um deles falha muito mais.',
+  ],
   exercicio: {
     titulo: 'Reembolsos com valor inventado',
     situacao: [

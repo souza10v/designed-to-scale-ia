@@ -184,6 +184,16 @@ export const ATENCAO = montaLicao({
       { rede: 'atencao', frase: 'longa' },
     ],
   ],
+  aprofundamento: [
+    'A mesma célula, com os mesmos pesos, é aplicada a cada palavra. Por isso aceita frases de qualquer tamanho.',
+    'O estado tem tamanho fixo, seja a frase de cinco palavras ou de cinquenta.',
+    'Durante o treino, o sinal que deveria chegar às primeiras palavras também enfraquece ao voltar, o chamado gradiente que desaparece.',
+    'Os portões são pesos aprendidos, com valores entre abrir e fechar, que controlam o que passa de um passo ao outro.',
+    'A atenção apareceu primeiro como um complemento das RNNs em tradução, antes de virar a base de tudo.',
+    'O peso de atenção de latia para cachorro pode ser alto mesmo com seis palavras entre elas.',
+    'O preço é que comparar todos com todos cresce com o quadrado do tamanho do texto.',
+    'O Transformer, de 2017, retirou a recorrência e ficou só com atenção e redes simples.',
+  ],
   exercicio: {
     titulo: 'A tradução troca o sujeito',
     situacao: [

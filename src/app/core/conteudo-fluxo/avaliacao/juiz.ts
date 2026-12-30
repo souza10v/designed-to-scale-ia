@@ -31,6 +31,19 @@ export const JUIZ = montaLicao({
   ],
   estados: [
     {
+      quando: { rubrica: 'vago', calibrado: 'sim' },
+      resposta:
+        'x|Discorda das pessoas|Comparado com notas humanas, o juiz concorda em 31 de 50 casos.',
+      metricas: [
+        'Consistência|baixa|e',
+        'Explica|pouco|e',
+        'Concorda com humano|62%|e',
+        'Confiável|não|e',
+      ],
+      origem: ['Qualidade|5|c*|Critério sem definição.', 'Amostra humana|5|c|Referência.'],
+      destino: ['31 de 50|5|x*|A medição mostra que não serve.'],
+    },
+    {
       quando: { rubrica: 'vago' },
       resposta: 'x|Nota solta|Nota 8. Parece boa e bem escrita.',
       metricas: [
@@ -157,6 +170,16 @@ export const JUIZ = montaLicao({
       'Confiança se mede.',
       { rubrica: 'claro', calibrado: 'sim' },
     ],
+  ],
+  aprofundamento: [
+    'Contar campos, validar JSON e comparar números é trabalho para código, que não varia.',
+    'Pergunte a si mesmo o que faria com um 7: se não há ação, o critério está mal definido.',
+    'Peça o motivo antes do veredito, para você poder ler por que reprovou.',
+    'Com 50 casos, cada caso vale 2 pontos percentuais. Amostras pequenas pedem cuidado ao comparar.',
+    'Teste trocando a ordem das duas respostas: se o vencedor muda, o juiz não está julgando o conteúdo.',
+    'Não diga ao juiz qual versão é a nova. Isso pode puxar o veredito.',
+    'Rodar o juiz em uma amostra diária do tráfego ajuda a perceber piora cedo.',
+    'Quando o juiz e a pessoa discordarem, leia o caso: às vezes quem estava errado era o critério.',
   ],
   exercicio: {
     titulo: 'As notas não batem',

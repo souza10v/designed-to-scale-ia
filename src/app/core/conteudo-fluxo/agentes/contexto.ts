@@ -140,6 +140,16 @@ export const CONTEXTO = montaLicao({
       { estrategia: 'buscar' },
     ],
   ],
+  aprofundamento: [
+    'O sintoma comum é o modelo responder com base em um resultado antigo que continua na janela.',
+    'Antes de incluir algo, pergunte: a próxima decisão depende disso?',
+    'Diga no pedido de resumo o que preservar: decisões, pendências, identificadores e erros ainda abertos.',
+    'A referência precisa bastar para achar o conteúdo: caminho do arquivo, número do pedido ou consulta exata.',
+    'Um arquivo de notas com o objetivo e o que já foi feito evita que o agente repita trabalho depois de um corte.',
+    'Mantenha esses dados em campos separados e reinsira em cada chamada, sem passar por resumo.',
+    'Devolva as primeiras linhas, o total e como pedir o resto.',
+    'Olhe uma chamada real por inteiro de vez em quando. É a forma mais rápida de ver o que está sobrando.',
+  ],
   exercicio: {
     titulo: 'O agente confunde erros antigos',
     situacao: [

@@ -145,6 +145,16 @@ export const MEMORIA = montaLicao({
       { memoria: 'curada' },
     ],
   ],
+  aprofundamento: [
+    'Cada conversa começar do zero é uma escolha válida quando não há nada útil a lembrar.',
+    'Frases ditas de passagem, ironias e hipóteses viram fatos se forem guardadas sem critério.',
+    'Ao salvar um novo endereço, substitua o anterior em vez de somar, e mantenha a data da mudança.',
+    'Uma estrutura com campos fixos, como endereço e canal preferido, é mais segura que texto livre.',
+    'Filtre antes de gravar: um número de cartão colado na conversa não pode chegar à memória.',
+    'Apagar precisa alcançar também índices, resumos e cópias derivadas da memória.',
+    'Confirmar só o que tem consequência: entrega e pagamento sim, preferência de saudação não.',
+    'Teste se uma conversa de um usuário nunca recupera memória de outro.',
+  ],
   exercicio: {
     titulo: 'Entrega no endereço antigo',
     situacao: [

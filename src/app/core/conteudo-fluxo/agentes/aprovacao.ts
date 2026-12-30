@@ -32,6 +32,22 @@ export const APROVACAO = montaLicao({
   ],
   estados: [
     {
+      quando: { aprovacao: 'sempre', repeticao: 'cega' },
+      resposta: 'x|Aprovado e duplicado|Uma pessoa aprovou uma vez, e o timeout fez pagar duas.',
+      metricas: [
+        'Interrupções|muitas|e',
+        'Controle|parcial|a',
+        'Duplicado|sim|e',
+        'Prejuízo|sim|e',
+      ],
+      origem: [
+        'Consultar|3|c|Pede aprovação.',
+        'Reembolsar 900|7|c|Aprovado.',
+        'Timeout|4|c|Sem resposta.',
+      ],
+      destino: ['Pago 900|7|v|Primeira.', 'Pago 900|7|x*|Repetido sem nova aprovação.'],
+    },
+    {
       quando: { aprovacao: 'nunca', repeticao: 'cega' },
       resposta: 'x|Pago duas vezes|Reembolso de 900 reais enviado duas vezes.',
       metricas: ['Interrupções|0|o', 'Controle|nenhum|e', 'Duplicado|sim|e', 'Prejuízo|sim|e'],
@@ -156,6 +172,16 @@ export const APROVACAO = montaLicao({
       'Autonomia proporcional ao risco.',
       { aprovacao: 'risco', repeticao: 'idempotente' },
     ],
+  ],
+  aprofundamento: [
+    'Pergunte de cada ação: dá para desfazer? Quanto custa se estiver errada?',
+    'Se quase tudo é aprovado em poucos segundos, a aprovação virou formalidade.',
+    'Um exemplo de regra: consultar é livre, reembolso até 100 reais é automático, acima disso alguém aprova.',
+    'Mostre os valores que serão realmente enviados, e não um resumo escrito pelo modelo.',
+    'Antes de repetir um pagamento, consulte se a operação já existe.',
+    'A chave precisa ser a mesma nas repetições da mesma operação. Uma chave nova a cada tentativa não protege.',
+    'Um envio em rascunho ou uma janela de cancelamento transformam um erro grave em um incômodo.',
+    'Registre quem aprovou, quando e exatamente o que foi mostrado.',
   ],
   exercicio: {
     titulo: 'Reembolso em dobro',

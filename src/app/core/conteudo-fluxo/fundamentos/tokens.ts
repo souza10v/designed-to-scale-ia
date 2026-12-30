@@ -37,7 +37,7 @@ export const TOKENS = montaLicao({
       metricas: [
         'Entrada|9.000|e',
         'Saída|1.000|e',
-        'Custo relativo|12x|e',
+        'Custo relativo|5,5x|e',
         'Informação|completa|o',
       ],
       origem: [
@@ -56,7 +56,7 @@ export const TOKENS = montaLicao({
       metricas: [
         'Entrada|1.800|o',
         'Saída|1.000|e',
-        'Custo relativo|5x|a',
+        'Custo relativo|2,7x|a',
         'Informação|suficiente|o',
       ],
       origem: [
@@ -69,7 +69,12 @@ export const TOKENS = montaLicao({
     {
       quando: { historico: 'tudo', resposta: 'curta' },
       resposta: 'a|Entrada pesada|A resposta encurtou, mas o histórico ainda domina.',
-      metricas: ['Entrada|9.000|e', 'Saída|150|o', 'Custo relativo|6x|a', 'Informação|completa|o'],
+      metricas: [
+        'Entrada|9.000|e',
+        'Saída|150|o',
+        'Custo relativo|3,8x|a',
+        'Informação|completa|o',
+      ],
       origem: [
         'Instrução|3|c|Fixa.',
         'Histórico|10|x*|8.000 tokens reenviados.',
@@ -115,7 +120,7 @@ export const TOKENS = montaLicao({
       'conceito',
       'Entrada e saída',
       'Você paga pelo que envia e pelo que o modelo gera, com preços diferentes.',
-      'A saída costuma ser várias vezes mais cara por token.',
+      'A saída costuma ser várias vezes mais cara por token. Nesta lição, o custo relativo supõe saída a 5 vezes o preço da entrada.',
       'Separe as duas parcelas antes de otimizar.',
       { historico: 'tudo', resposta: 'longa' },
     ],
@@ -180,6 +185,16 @@ export const TOKENS = montaLicao({
       'Economia que piora a resposta sai cara.',
       { historico: 'resumo', resposta: 'curta' },
     ],
+  ],
+  aprofundamento: [
+    'Números, códigos e links costumam se quebrar em muitos tokens. Uma planilha colada no prompt pesa muito mais do que parece na tela.',
+    'Exemplo: 10 mil e-mails por mês com 1.800 tokens de entrada e 150 de saída são 18 milhões de tokens de um tipo e 1,5 milhão do outro.',
+    'Diga o formato e o tamanho: duas frases, ou só os campos pedidos. O limite de saída é a rede de segurança, não o jeito de encurtar.',
+    'Com mensagens de tamanho parecido, o total de tokens pagos ao longo da conversa cresce perto do quadrado do número de mensagens.',
+    'Resumir também é uma chamada paga. Faça quando o histórico passar de um tamanho definido, não a cada mensagem.',
+    'Uma data ou um identificador do usuário no início do prompt muda o começo a cada chamada e anula o reaproveitamento.',
+    'Olhe também os casos grandes, não só a média: poucos e-mails com anexos colados podem responder por boa parte da conta.',
+    'Depois de cada corte, rode os mesmos casos de teste. Se o acerto cair, desfaça aquele corte e tente o próximo.',
   ],
   exercicio: {
     titulo: 'A fatura triplicou',

@@ -56,6 +56,7 @@ export interface LicaoCurta {
   estados: EstadoCurto[];
   objetivos: [string, number][];
   etapas: EtapaCurta[];
+  aprofundamento: string[];
   exercicio: {
     titulo: string;
     situacao: [string, string];
@@ -121,11 +122,11 @@ export function montaLicao(curta: LicaoCurta): ConteudoFluxo {
       exercicio: idExercicio,
       objetivos: curta.objetivos.map(([texto, etapa]) => ({ texto, etapa })),
       etapas: curta.etapas.map(
-        ([rotulo, tipo, titulo, primeiro, segundo, destaque, escolha, extra]) => ({
+        ([rotulo, tipo, titulo, primeiro, segundo, destaque, escolha, extra], indice) => ({
           rotulo,
           tipo,
           titulo,
-          paragrafos: [primeiro, segundo],
+          paragrafos: [primeiro, segundo, curta.aprofundamento[indice]],
           destaque,
           ...extra,
           configuracao: completa(escolha),

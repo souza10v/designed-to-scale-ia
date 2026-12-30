@@ -32,6 +32,44 @@ export const LGPD = montaLicao({
   ],
   estados: [
     {
+      quando: { envio: 'tudo', retencao: 'prazo' },
+      resposta:
+        'x|Excesso com prazo|Os registros expiram, mas CPF e saúde continuam sendo enviados.',
+      metricas: [
+        'Dados|excessivos|e',
+        'Sensíveis|expostos|e',
+        'Retenção|com prazo|o',
+        'Risco|alto|e',
+      ],
+      origem: [
+        'Nome|3|c|Útil.',
+        'CPF|4|x*|Desnecessário.',
+        'Saúde|5|x*|Dado sensível.',
+        'Pedido|3|c|Útil.',
+      ],
+      destino: [
+        'Tudo|9|x*|O prazo não reduz o que foi enviado.',
+        'Apaga depois|2|v|Menos tempo exposto.',
+      ],
+    },
+    {
+      quando: { envio: 'mascarado', retencao: 'prazo' },
+      resposta:
+        'v|Proporcional|O pedido vai com o nome e o CPF trocados por códigos, e os registros expiram.',
+      metricas: ['Dados|mascarados|o', 'Sensíveis|fora|o', 'Retenção|com prazo|o', 'Risco|baixo|o'],
+      origem: [
+        'Nome|3|c|Vira cliente_17.',
+        'CPF|4|c|Vira [CPF].',
+        'Saúde|5|o|Não sai.',
+        'Pedido|3|c|Necessário.',
+      ],
+      destino: [
+        'cliente_17|2|v*|A troca é desfeita só dentro do seu sistema.',
+        '[CPF]|2|v*|Marcador no lugar do número.',
+        'Pedido|3|v|O necessário.',
+      ],
+    },
+    {
       quando: { envio: 'tudo' },
       resposta: 'x|Excesso|CPF, saúde e endereço foram enviados sem necessidade.',
       metricas: ['Dados|excessivos|e', 'Sensíveis|expostos|e', 'Retenção|longa|a', 'Risco|alto|e'],
@@ -131,7 +169,7 @@ export const LGPD = montaLicao({
       'Direitos',
       'conceito',
       'Ver, corrigir e apagar',
-      'O titular pode pedir acesso e exclusão.',
+      'O titular pode pedir acesso, correção e exclusão, salvo os dados que a lei obriga a guardar.',
       'Saiba onde cada dado está, inclusive índices e memórias.',
       'Apagar precisa alcançar tudo.',
       { envio: 'minimo', retencao: 'prazo' },
@@ -154,6 +192,16 @@ export const LGPD = montaLicao({
       'Privacidade desde o começo.',
       { envio: 'minimo', retencao: 'prazo' },
     ],
+  ],
+  aprofundamento: [
+    'Cada campo extra pode aparecer em registro, cache ou resposta.',
+    'A base legal depende do caso, e nem sempre é o consentimento. Essa definição é jurídica.',
+    'Dado sensível inclui também origem racial, convicção religiosa e opinião política, entre outros.',
+    'Expressões regulares pegam formatos fixos como CPF, mas não nomes soltos no texto. Teste com textos reais.',
+    'Rastros para depuração podem guardar o prompt inteiro. Aplique a eles o mesmo prazo e a mesma máscara.',
+    'Mapeie onde o dado vai parar: banco, índice, memória, logs, cache e fornecedores.',
+    'Verifique se há transferência para fora do país e o que o contrato diz sobre isso.',
+    'Envolva quem cuida de privacidade antes do lançamento, e não depois de um incidente.',
   ],
   exercicio: {
     titulo: 'CPF nos registros',

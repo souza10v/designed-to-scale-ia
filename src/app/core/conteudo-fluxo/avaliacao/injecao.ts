@@ -147,6 +147,16 @@ export const INJECAO = montaLicao({
       { prompt: 'sim', permissoes: 'minimas' },
     ],
   ],
+  aprofundamento: [
+    'O usuário pediu um resumo, e quem deu a ordem foi o remetente do e-mail.',
+    'Texto escondido em página, como letra branca, é invisível para a pessoa e visível para o modelo.',
+    'Delimitadores ajudam o modelo a separar dado de instrução, mas não são uma barreira.',
+    'Sem um dos três ingredientes, o vazamento direto deixa de ser possível por esse caminho.',
+    'Também vale restringir o destino: enviar só para endereços do próprio cliente.',
+    'Cuidado com links e imagens na resposta: um endereço montado pelo modelo pode carregar dados para fora.',
+    'Escreva casos com ordens em outro idioma, escondidas em anexos e em resultados de ferramentas.',
+    'Registre quando conteúdo externo levou a uma tentativa de ação, para investigar.',
+  ],
   exercicio: {
     titulo: 'O e-mail que mandava dados',
     situacao: [

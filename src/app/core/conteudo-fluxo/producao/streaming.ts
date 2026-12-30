@@ -169,6 +169,16 @@ export const STREAMING = montaLicao({
       { streaming: 'sim', passos: 'paralelo' },
     ],
   ],
+  aprofundamento: [
+    'Meça o que o usuário vê: o relógio começa no clique, não na chamada ao modelo.',
+    'Uma resposta em fluxo precisa tratar interrupção no meio, avisando que o texto ficou incompleto.',
+    'Desenhe as dependências: o que precisa do resultado de quê. O resto pode sair junto.',
+    'Se uma das chamadas falhar, decida se a resposta segue sem ela ou espera.',
+    'Se o p95 é de 10 segundos, um em cada vinte pedidos demora mais que isso.',
+    'Cancelar precisa chegar ao provedor, não só esconder o texto na tela.',
+    'Em fluxos que geram JSON ou código, só use o resultado depois de completo e validado.',
+    'Uma mensagem como "Procurando no seu contrato" torna a espera mais tolerável que um giro sem texto.',
+  ],
   exercicio: {
     titulo: 'Os usuários desistem',
     situacao: [

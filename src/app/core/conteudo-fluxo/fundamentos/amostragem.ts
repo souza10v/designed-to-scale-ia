@@ -184,6 +184,16 @@ export const AMOSTRAGEM = montaLicao({
       { temperatura: 'zero' },
     ],
   ],
+  aprofundamento: [
+    'Se Reembolso tem 80% e Troca 12%, sortear cem vezes daria Troca em cerca de doze delas.',
+    'Diferenças entre execuções podem vir de detalhes do hardware e do provedor. Não escreva um teste que exija o texto idêntico.',
+    'Em textos longos o efeito se acumula: um token estranho no começo leva os seguintes para longe do assunto.',
+    'Vinte execuções da mesma entrada já mostram se o comportamento é estável. Conte quantas saíram certas.',
+    'Com top-p de 0,9, entram os tokens mais prováveis até somar 90%. Quando um só já passa disso, o sorteio praticamente não existe.',
+    'Para várias opções de título, peça as opções no mesmo pedido ou gere várias vezes com temperatura média, e escolha.',
+    'Se o erro se repete em temperatura zero, o problema está no prompt, nos dados ou no modelo, e mexer no sorteio não resolve.',
+    'Anote os ajustes junto da versão do prompt. Mudar a temperatura muda o comportamento e pede novo teste.',
+  ],
   exercicio: {
     titulo: 'O classificador muda de ideia',
     situacao: ['O mesmo e-mail às vezes vira Reembolso, às vezes Troca.', 'O prompt não mudou.'],

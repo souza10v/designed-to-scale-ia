@@ -32,6 +32,37 @@ export const VERSOES = montaLicao({
   ],
   estados: [
     {
+      quando: { processo: 'testado', modelo: 'solto' },
+      resposta: 'x|Testou e mudou|Os testes passaram ontem, e o modelo foi atualizado hoje.',
+      metricas: [
+        'Controle|fraco|e',
+        'Reverter|difícil|e',
+        'Testado|versão antiga|a',
+        'Impacto|total|e',
+      ],
+      origem: ['Prompt v8|5|c|No repositório.', 'Modelo último|6|x*|Trocado pelo provedor.'],
+      destino: [
+        'Testes ok|5|e|Valiam para o modelo anterior.',
+        '100% dos usuários|9|x*|Recebem o modelo nunca testado.',
+      ],
+    },
+    {
+      quando: { processo: 'gradual', modelo: 'solto' },
+      resposta:
+        'x|Sem comparação|O modelo mudou nos dois grupos ao mesmo tempo, e o grupo pequeno não isolou nada.',
+      metricas: [
+        'Controle|fraco|e',
+        'Reverter|só o prompt|a',
+        'Testado|versão antiga|a',
+        'Impacto|total|e',
+      ],
+      origem: [
+        'Prompt v8|5|c|Liberado aos poucos.',
+        'Modelo último|6|x*|Muda para todos de uma vez.',
+      ],
+      destino: ['5% do prompt|2|e|Controla o prompt.', '100% do modelo|9|x*|Fora do seu controle.'],
+    },
+    {
       quando: { modelo: 'solto' },
       resposta: 'x|Mudou sozinho|O provedor atualizou o modelo e o formato quebrou.',
       metricas: ['Controle|nenhum|e', 'Reverter|difícil|e', 'Testado|não|e', 'Impacto|total|e'],
@@ -139,6 +170,16 @@ export const VERSOES = montaLicao({
       'IA também tem release.',
       { processo: 'gradual', modelo: 'fixo' },
     ],
+  ],
+  aprofundamento: [
+    'Editar direto torna impossível responder desde quando o problema acontece.',
+    'Deixe o prompt em arquivo, com o mesmo processo de revisão do código.',
+    'Use o identificador completo da versão, com data, quando o provedor oferecer.',
+    'Defina antes o que bloqueia: qualquer caso crítico que passava e deixou de passar.',
+    'Escolha métricas e limite de reversão antes de liberar, para a decisão não virar debate.',
+    'Ensaie a reversão uma vez. Só então você sabe que ela funciona.',
+    'Liste onde cada modelo é usado, para não descobrir um uso esquecido no dia do desligamento.',
+    'Anote o motivo de cada versão. Isso evita reintroduzir um problema já resolvido.',
   ],
   exercicio: {
     titulo: 'A mudança de sexta',

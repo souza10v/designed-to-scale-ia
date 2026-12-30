@@ -132,6 +132,16 @@ export const AVALIAR_RAG = montaLicao({
       { medir: 'separado', falha: 'busca' },
     ],
   ],
+  aprofundamento: [
+    'Sem separar, uma melhoria na busca pode ser anulada por uma piora na resposta, e o total nem se mexe.',
+    'Para medir, anote para cada pergunta qual trecho responde. É trabalho manual feito uma vez.',
+    'Recall de 60% significa que em quatro de cada dez perguntas nenhuma instrução salva a resposta.',
+    'Quebre a resposta em afirmações e confira cada uma contra os trechos enviados.',
+    'Respostas que inventam com confiança são o pior caso, porque parecem certas.',
+    'Inclua no conjunto perguntas sem resposta nos documentos, para medir se o sistema admite isso.',
+    'Se mudar corte, busca e prompt juntos, você não saberá qual ajudou.',
+    'Um painel simples com as duas medidas por versão já orienta as próximas mudanças.',
+  ],
   exercicio: {
     titulo: 'Ninguém sabe por que erra',
     situacao: [

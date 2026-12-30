@@ -6,7 +6,7 @@ export const TRANSFORMER = montaLicao({
   minutos: 11,
   nivel: 'Avançado',
   publico: 'alunos',
-  pergunta: 'O banco está quebrado. Que banco?',
+  pergunta: 'O banco da praça está quebrado. Que banco?',
   entrada: ['Embutir', 'vetor'],
   saida: ['Prever', 'certo'],
   origem: 'Tokens',
@@ -51,6 +51,7 @@ export const TRANSFORMER = montaLicao({
       origem: [
         'O|2|c|Token 1.',
         'banco|5|c*|Token 2.',
+        'da praça|3|c|Ajuda a definir o sentido.',
         'está|3|c|Token 3.',
         'quebrado|5|c|Token 4.',
       ],
@@ -77,8 +78,7 @@ export const TRANSFORMER = montaLicao({
     },
     {
       quando: {},
-      resposta:
-        'v|Entendeu|É o banco de sentar: quebrado combina com móvel, e o contexto confirma.',
+      resposta: 'v|Entendeu|É o banco de sentar: praça e quebrado apontam para o móvel.',
       metricas: [
         'Ordem|conhecida|o',
         'Relações|várias|o',
@@ -88,6 +88,7 @@ export const TRANSFORMER = montaLicao({
       origem: [
         'O|2|c|Artigo.',
         'banco|8|v*|Sentido resolvido pelo contexto.',
+        'da praça|7|c|Pista do lugar.',
         'está|3|c|Verbo.',
         'quebrado|7|c|Pista.',
       ],
@@ -170,7 +171,7 @@ export const TRANSFORMER = montaLicao({
       'conceito',
       'No fim, probabilidades',
       'O último vetor é convertido em uma chance para cada token do vocabulário.',
-      'Nos modelos de texto, cada posição só olha para o passado.',
+      'Em modelos geradores, cada posição só olha para o passado, então o sentido de banco se resolve nas palavras que vêm depois dele.',
       'Prever o próximo token é a tarefa única.',
       { posicao: 'sim', cabecas: 'varias', camadas: 'muitas' },
     ],
@@ -183,6 +184,16 @@ export const TRANSFORMER = montaLicao({
       'Poucas peças, repetidas muitas vezes.',
       { posicao: 'sim', cabecas: 'varias', camadas: 'muitas' },
     ],
+  ],
+  aprofundamento: [
+    'Cada vetor tem centenas ou milhares de números. Nenhum deles tem um significado que dê para ler sozinho.',
+    'Há várias formas de informar a posição: somar um vetor, ou girar consultas e chaves, como no método RoPE.',
+    'Os três vetores saem do mesmo vetor do token, cada um multiplicado por uma matriz aprendida.',
+    'Ninguém diz a cada cabeça o que procurar. As funções surgem no treino e nem sempre são claras.',
+    'Mais cabeças dividem o mesmo tamanho total em partes menores, então não é de graça em capacidade de cada uma.',
+    'O atalho soma a entrada à saída do bloco, o que ajuda a treinar redes muito fundas.',
+    'É dessa distribuição que a temperatura e o top-p tiram o próximo token.',
+    'Encoder lê a frase toda nos dois sentidos, decoder gera olhando para trás. LLMs de conversa costumam ser só decoder.',
   ],
   exercicio: {
     titulo: 'O modelo não respeita a ordem',

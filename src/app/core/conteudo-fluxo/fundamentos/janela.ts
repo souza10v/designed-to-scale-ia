@@ -168,6 +168,16 @@ export const JANELA = montaLicao({
       { janela: 'pequena', corte: 'fixar' },
     ],
   ],
+  aprofundamento: [
+    'Janelas são medidas em tokens e variam muito entre modelos. Consulte o número do modelo que você usa e deixe folga.',
+    'Cortar do começo também pode remover a instrução, se ela estiver misturada ao histórico. Mantenha a instrução fora do que pode ser cortado.',
+    'Registre quantos tokens cada parte ocupa: instrução, histórico, anexos e documentos. Quase sempre um único item domina.',
+    'Extraia esses fatos com uma saída estruturada e atualize quando mudarem. Se o cliente corrigir o número, o antigo tem de sair.',
+    'Uma pergunta de dez palavras enviada com cem páginas de histórico paga as cem páginas. O ganho precisa justificar.',
+    'Uma prática comum em documentos longos é colocar o material primeiro e a pergunta no fim, e testar se isso melhora os seus casos.',
+    'Se a janela é de 8 mil tokens e você quer mil de resposta, a entrada precisa caber em 7 mil, com alguma margem.',
+    'Decida de antemão a ordem de corte: o que sai primeiro, o que é resumido e o que nunca sai.',
+  ],
   exercicio: {
     titulo: 'O assistente esquece o pedido',
     situacao: [
