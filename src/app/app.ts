@@ -20,10 +20,15 @@ export class App {
   private readonly tema = inject(Tema);
 
   protected readonly cursos = this.progresso.cursos;
-  protected readonly itensDeBusca = this.catalogo.itensDeBusca();
+  protected readonly itensDeBusca = computed(() => this.catalogo.itensDeBusca());
   protected readonly menuAberto = signal(false);
   protected readonly buscaAberta = signal(false);
   protected readonly escuro = computed(() => this.tema.atual() === 'escuro');
+
+  protected abreBusca() {
+    this.buscaAberta.set(true);
+    this.catalogo.carregaTudo();
+  }
 
   protected alternaTema() {
     this.tema.alterna();
@@ -33,7 +38,7 @@ export class App {
     const temModificador = evento.metaKey || evento.ctrlKey;
     if (temModificador && evento.key.toLowerCase() === 'k') {
       evento.preventDefault();
-      this.buscaAberta.set(true);
+      this.abreBusca();
     }
   }
 }

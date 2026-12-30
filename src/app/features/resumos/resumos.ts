@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Catalogo } from '../../core/catalogo';
 import { Icone } from '../../shared/ui/icone/icone';
@@ -13,8 +13,10 @@ import { Icone } from '../../shared/ui/icone/icone';
 export class Resumos {
   private readonly catalogo = inject(Catalogo);
 
-  protected readonly licoes = this.catalogo.licoes.map((licao) => ({
-    dados: licao,
-    titulo: this.catalogo.resumoDaLicao(licao.id)?.titulo,
-  }));
+  protected readonly licoes = computed(() =>
+    this.catalogo.licoes().map((licao) => ({
+      dados: licao,
+      titulo: this.catalogo.resumoDaLicao(licao.id)?.titulo,
+    })),
+  );
 }

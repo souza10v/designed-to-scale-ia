@@ -1,0 +1,14 @@
+<app-laboratorio-fluxo
+  class="cartao"
+  [cenario]="licao().cenario"
+  [configuracao]="configuracao()"
+  [(pausado)]="pausado"
+  [(execucao)]="execucao"
+/>
+<app-controles-fluxo
+  class="cartao"
+  [controles]="licao().cenario.controles"
+  [(configuracao)]="configuracao"
+  [alterada]="alterada()"
+  (restaurar)="restaura()"
+/>

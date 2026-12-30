@@ -1,5 +1,5 @@
 import { inject } from '@angular/core';
-import { ActivatedRouteSnapshot, Routes } from '@angular/router';
+import { ActivatedRouteSnapshot, ResolveFn, Routes } from '@angular/router';
 import { Catalogo } from './core/catalogo';
 
 const NOME_DO_APP = 'Engenharia de IA';
@@ -15,16 +15,19 @@ export const routes: Routes = [
   {
     path: 'exercicios',
     title: montaTitulo('Praticar'),
+    resolve: { conteudo: carregaTudo },
     loadComponent: () => import('./features/praticar/praticar').then((modulo) => modulo.Praticar),
   },
   {
     path: 'resumos',
     title: montaTitulo('Resumos'),
+    resolve: { conteudo: carregaTudo },
     loadComponent: () => import('./features/resumos/resumos').then((modulo) => modulo.Resumos),
   },
   {
     path: 'cursos/:idCurso',
     title: tituloDoCurso,
+    resolve: { conteudo: carregaCurso },
     loadComponent: () => import('./features/curso/curso').then((modulo) => modulo.Curso),
   },
   {
@@ -35,11 +38,13 @@ export const routes: Routes = [
   {
     path: 'licoes/:idLicao/:etapa',
     title: tituloDaLicao,
+    resolve: { conteudo: carregaLicao },
     loadComponent: () => import('./features/licao/licao').then((modulo) => modulo.Licao),
   },
   {
     path: 'exercicios/:idExercicio',
     title: tituloDoExercicio,
+    resolve: { conteudo: carregaTudo },
     loadComponent: () =>
       import('./features/exercicio/exercicio').then((modulo) => modulo.Exercicio),
   },
@@ -59,8 +64,22 @@ function tituloDaLicao(rota: ActivatedRouteSnapshot): string {
   return montaTitulo(inject(Catalogo).resumoDaLicao(rota.params['idLicao'])?.titulo);
 }
 
-function tituloDoExercicio(rota: ActivatedRouteSnapshot): string {
-  return montaTitulo(inject(Catalogo).exercicio(rota.params['idExercicio'])?.titulo);
+async function tituloDoExercicio(rota: ActivatedRouteSnapshot): Promise<string> {
+  const catalogo = inject(Catalogo);
+  await catalogo.carregaTudo();
+  return montaTitulo(catalogo.exercicio(rota.params['idExercicio'])?.titulo);
+}
+
+function carregaCurso(rota: ActivatedRouteSnapshot): ReturnType<ResolveFn<void>> {
+  return inject(Catalogo).carregaCurso(rota.params['idCurso']);
+}
+
+function carregaLicao(rota: ActivatedRouteSnapshot): ReturnType<ResolveFn<void>> {
+  return inject(Catalogo).carregaLicao(rota.params['idLicao']);
+}
+
+function carregaTudo(): ReturnType<ResolveFn<void>> {
+  return inject(Catalogo).carregaTudo();
 }
 
 function montaTitulo(pagina: string | undefined): string {

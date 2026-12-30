@@ -18,5 +18,7 @@ const ROTULOS: Record<SituacaoResposta, string> = {
 export class RespostaModelo {
   readonly resposta = input.required<RespostaPossivel>();
 
-  protected readonly rotulo = computed(() => ROTULOS[this.resposta().situacao]);
+  protected readonly rotulo = computed(
+    () => this.resposta().rotulo ?? ROTULOS[this.resposta().situacao],
+  );
 }

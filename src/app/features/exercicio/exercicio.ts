@@ -15,6 +15,7 @@ import { Icone } from '../../shared/ui/icone/icone';
 import { LaboratorioChunking } from '../../shared/ui/laboratorio-chunking/laboratorio-chunking';
 import { LaboratorioCitacoes } from '../../shared/ui/laboratorio-citacoes/laboratorio-citacoes';
 import { LaboratorioEmbeddings } from '../../shared/ui/laboratorio-embeddings/laboratorio-embeddings';
+import { LaboratorioFluxo } from '../../shared/ui/laboratorio-fluxo/laboratorio-fluxo';
 import { LaboratorioHibrido } from '../../shared/ui/laboratorio-hibrido/laboratorio-hibrido';
 import { LaboratorioReranking } from '../../shared/ui/laboratorio-reranking/laboratorio-reranking';
 import { NaoEncontrado } from '../../shared/ui/nao-encontrado/nao-encontrado';
@@ -29,6 +30,7 @@ import { OpcoesExercicio } from './opcoes-exercicio/opcoes-exercicio';
     LaboratorioChunking,
     LaboratorioCitacoes,
     LaboratorioEmbeddings,
+    LaboratorioFluxo,
     LaboratorioHibrido,
     LaboratorioReranking,
     NaoEncontrado,

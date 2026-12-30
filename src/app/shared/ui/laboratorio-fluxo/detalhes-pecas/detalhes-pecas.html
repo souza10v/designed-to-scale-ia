@@ -1,0 +1,28 @@
+@for (tabela of tabelas(); track tabela.titulo) {
+  <table class="tabela">
+    <caption>
+      {{
+        tabela.titulo
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Nº</th>
+        <th scope="col">Peça</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (peca of tabela.pecas; track $index) {
+        <tr [class.enviado]="peca.classe === 'certo'">
+          <td>{{ $index + 1 }}</td>
+          <th scope="row">
+            <span [class.necessario]="peca.classe === 'errado' || peca.classe === 'faltou'">
+              {{ peca.rotulo }}
+            </span>
+            <p>{{ peca.detalhe }}</p>
+          </th>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

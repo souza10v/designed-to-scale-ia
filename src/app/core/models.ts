@@ -1,3 +1,5 @@
+import type { NomeIcone } from '../shared/ui/icone/icone';
+
 export type Estrategia = 'tamanho' | 'secao';
 
 export type SituacaoResposta = 'certa' | 'errada' | 'vazia';
@@ -23,6 +25,7 @@ export interface FatoNecessario {
 }
 
 export interface RespostaPossivel {
+  rotulo?: string;
   exige: string[];
   situacao: SituacaoResposta;
   texto: string;
@@ -126,7 +129,7 @@ export type LicaoHibrida = Licao<'hibrida', CenarioVetorial, ConfiguracaoHibrida
 export type LicaoReranking = Licao<'reranking', CenarioVetorial, ConfiguracaoReranking>;
 export type LicaoCitacoes = Licao<'citacoes', CenarioCitacoes, ConfiguracaoCitacoes>;
 export type LicaoCompleta =
-  LicaoChunking | LicaoEmbeddings | LicaoHibrida | LicaoReranking | LicaoCitacoes;
+  LicaoChunking | LicaoEmbeddings | LicaoHibrida | LicaoReranking | LicaoCitacoes | LicaoFluxo;
 
 export interface OpcaoBase {
   id: string;
@@ -164,9 +167,11 @@ export type Exercicio =
   | ExercicioEmbeddings
   | ExercicioHibrido
   | ExercicioReranking
-  | ExercicioCitacoes;
+  | ExercicioCitacoes
+  | ExercicioFluxo;
 
 export interface LicaoResumo {
+  etapas?: number;
   id: string;
   titulo: string;
   disponivel: boolean;
@@ -405,3 +410,48 @@ export interface ResultadoCitacoes {
   comFonte: boolean;
   resposta: RespostaPossivel;
 }
+
+export type ConfiguracaoFluxo = Record<string, string>;
+
+export type ClassePeca = 'comum' | 'enviado' | 'certo' | 'errado' | 'faltou' | 'fora';
+
+export interface Peca {
+  rotulo: string;
+  nivel: number;
+  classe: ClassePeca;
+  detalhe: string;
+  destacada: boolean;
+}
+
+export interface ControleFluxo {
+  id: string;
+  rotulo: string;
+  opcoes: { valor: string; texto: string }[];
+}
+
+export interface EstadoFluxo {
+  quando: ConfiguracaoFluxo;
+  resposta: RespostaPossivel;
+  metricas: Metrica[];
+  origem: Peca[];
+  destino: Peca[];
+}
+
+export interface BlocoFluxo {
+  nome: string;
+  icone: NomeIcone;
+}
+
+export interface CenarioFluxo {
+  publico: string;
+  pergunta: string;
+  entrada: BlocoFluxo;
+  saida: BlocoFluxo;
+  nomeOrigem: string;
+  nomeDestino: string;
+  controles: ControleFluxo[];
+  estados: EstadoFluxo[];
+}
+
+export type LicaoFluxo = Licao<'fluxo', CenarioFluxo, ConfiguracaoFluxo>;
+export type ExercicioFluxo = ExercicioDe<'fluxo', CenarioFluxo, ConfiguracaoFluxo>;

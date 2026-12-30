@@ -1,0 +1,28 @@
+<app-palco-isometrico
+  [nomeColecao]="cenario().nomeOrigem"
+  [nomeEntrada]="cenario().entrada.nome"
+  [iconeEntrada]="cenario().entrada.icone"
+  [nomeSaida]="cenario().saida.nome"
+  [iconeSaida]="cenario().saida.icone"
+  [cena]="cena()"
+  [descricao]="descricao()"
+  [publico]="cenario().publico"
+  [pergunta]="cenario().pergunta"
+  [resposta]="estado().resposta"
+  [pausado]="pausado()"
+  [execucao]="execucao()"
+>
+  <svg:g fundo>
+    <svg:g app-prateleira [desenho]="origem()"></svg:g>
+    <svg:g app-prateleira [desenho]="destino()"></svg:g>
+  </svg:g>
+
+  <svg:g frente>
+    <svg:g
+      app-etiqueta-isometrica
+      [centro]="disposicao().nomeDestino"
+      [linhas]="[cenario().nomeDestino]"
+    ></svg:g>
+    <svg:g app-etiquetas-ancoradas [etiquetas]="etiquetas()"></svg:g>
+  </svg:g>
+</app-palco-isometrico>

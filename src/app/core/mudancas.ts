@@ -2,6 +2,7 @@ import { montaMetricasCitacoes } from './metricas-citacoes';
 import { montaMetricasVetoriais } from './metricas-embeddings';
 import { montaMetricasHibridas } from './metricas-hibrida';
 import { montaMetricas } from './metricas-rag';
+import { resolveEstado } from './simulador-fluxo';
 import { montaMetricasReranking } from './metricas-reranking';
 import { LicaoCompleta, Metrica, Mudanca } from './models';
 import { simulaRag } from './simulador-chunking';
@@ -57,6 +58,13 @@ function medeEtapa(licao: LicaoCompleta, indice: number): Medicao {
         metricas: montaMetricasCitacoes(simulaCitacoes(licao.cenario, configuracao)),
       };
     }
+    case 'fluxo': {
+      const { configuracao } = licao.etapas[indice];
+      return {
+        pergunta: licao.cenario.pergunta,
+        metricas: resolveEstado(licao.cenario, configuracao).metricas,
+      };
+    }
     case 'reranking': {
       const { configuracao } = licao.etapas[indice];
       return {
@@ -85,7 +93,7 @@ function comparaMetricas(antes: Metrica[], depois: Metrica[]): Mudanca[] {
 }
 
 function escolheTipo(anterior: Metrica, atual: Metrica): Mudanca['tipo'] {
-  if (atual.tom === 'neutro') {
+  if (atual.tom === 'neutro' || atual.quantidade === anterior.quantidade) {
     return 'troca';
   }
   return atual.quantidade > anterior.quantidade ? 'melhora' : 'piora';

@@ -39,11 +39,8 @@ export class Progresso {
   }
 
   licaoConcluida(idLicao: string): boolean {
-    const licao = this.catalogo.licao(idLicao);
-    if (!licao) {
-      return false;
-    }
-    return this.etapasDaLicao(idLicao).length === licao.etapas.length;
+    const total = this.catalogo.resumoDaLicao(idLicao)?.etapas;
+    return total !== undefined && this.etapasDaLicao(idLicao).length >= total;
   }
 
   licoesConcluidas(curso: Curso): number {

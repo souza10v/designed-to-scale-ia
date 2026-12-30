@@ -58,6 +58,14 @@
               [(execucao)]="execucao"
             />
           }
+          @case ('fluxo') {
+            <app-palco-fluxo
+              [licao]="licao"
+              [numero]="numero()"
+              [(pausado)]="pausado"
+              [(execucao)]="execucao"
+            />
+          }
           @case ('citacoes') {
             <app-palco-citacoes
               [licao]="licao"

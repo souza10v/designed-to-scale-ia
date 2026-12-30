@@ -1,12 +1,12 @@
 <app-barra-topo
   [escuro]="escuro()"
   (abrirMenu)="menuAberto.set(true)"
-  (abrirBusca)="buscaAberta.set(true)"
+  (abrirBusca)="abreBusca()"
   (alternarTema)="alternaTema()"
 />
 <app-menu-lateral [cursos]="cursos()" [aberto]="menuAberto()" (fechar)="menuAberto.set(false)" />
 <app-janela-busca
-  [itens]="itensDeBusca"
+  [itens]="itensDeBusca()"
   [aberto]="buscaAberta()"
   (fechar)="buscaAberta.set(false)"
 />

@@ -16,7 +16,7 @@ export class Praticar {
   private readonly progresso = inject(Progresso);
 
   protected readonly exercicios = computed(() =>
-    this.catalogo.exercicios.map((exercicio) => ({
+    this.catalogo.exercicios().map((exercicio) => ({
       dados: exercicio,
       licao: this.catalogo.resumoDaLicao(exercicio.licao)?.titulo,
       resolvido: this.progresso.exercicioResolvido(exercicio.id),

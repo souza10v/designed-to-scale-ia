@@ -42,6 +42,13 @@
           [configuracao]="configuracaoAtual(exercicio)"
         />
       }
+      @case ('fluxo') {
+        <app-laboratorio-fluxo
+          class="cartao"
+          [cenario]="exercicio.cenario"
+          [configuracao]="configuracaoAtual(exercicio)"
+        />
+      }
       @case ('citacoes') {
         <app-laboratorio-citacoes
           class="cartao"

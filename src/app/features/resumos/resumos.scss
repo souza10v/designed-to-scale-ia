@@ -1,5 +1,13 @@
+@use 'variaveis' as v;
+
+details {
+  margin-top: 16px;
+  border-bottom: 1px solid v.$linha;
+  padding-bottom: 12px;
+}
+
 h2 {
-  margin-top: 22px;
+  display: inline;
   font-size: 17px;
   font-weight: 800;
 }

@@ -1,0 +1,14 @@
+@for (controle of controles(); track controle.id) {
+  <div class="grupo">
+    {{ controle.rotulo }}
+    <app-seletor-opcoes
+      [rotulo]="controle.rotulo"
+      [opcoes]="controle.opcoes"
+      [valor]="configuracao()[controle.id]"
+      (valorChange)="muda(controle.id, $event)"
+    />
+  </div>
+}
+<button class="restaurar" type="button" [disabled]="!alterada()" (click)="restaurar.emit()">
+  Restaurar
+</button>
