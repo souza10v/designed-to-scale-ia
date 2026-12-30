@@ -1,6 +1,7 @@
 # Engenharia de IA
 
-Cursos interativos de engenharia de IA, em Angular 21.
+Cursos interativos de engenharia de IA, em Angular 21: 6 cursos e 45 lições, cada uma com um
+exercício.
 
 ```bash
 npm install
@@ -20,7 +21,22 @@ npx ng build
 - `src/app/shared/ui/palco-isometrico/`: cenário comum a todos os diagramas
 - `src/app/shared/ui/laboratorio-*/`: diagrama de cada assunto, usado pela lição e pelo exercício
 
-## Nova lição
+## Dois tipos de lição
+
+- **Com simulador:** chunking, embeddings, busca híbrida, reranking e citações calculam o resultado
+  a partir de documentos e perguntas. Os vetores e as leituras foram escritos à mão.
+- **Em fluxo:** as outras 40 são roteiros. Cada combinação dos controles leva a um resultado e a
+  números ilustrativos escritos no próprio arquivo, em `src/app/core/conteudo-fluxo/`. Elas não são
+  medições.
+
+## Nova lição em fluxo
+
+1. Crie o arquivo em `core/conteudo-fluxo/<curso>/` com `montaLicao` e inclua no `index.ts`.
+2. Em cada peça use `rótulo|altura de 0 a 10|cor|detalhe`, com a cor `c`, `e`, `v`, `x`, `f` ou `o`.
+3. Marque a lição como disponível em `core/conteudo/cursos.ts`, com o número de etapas.
+4. Rode os testes: eles conferem as combinações, as peças e o exercício.
+
+## Nova lição com simulador
 
 1. Escreva o conteúdo em `core/conteudo/` com o tipo `LicaoCompleta`.
 2. Registre em `core/catalogo.ts` e marque `disponivel: true` em `core/conteudo/cursos.ts`.
